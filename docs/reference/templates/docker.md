@@ -6,7 +6,7 @@ Select Docker packages and container-host requirements explicitly. Select with `
 
 ## Field meaning and constraints
 
-The compatible [guest contract](https://github.com/theaussiepom/homelab/blob/a559a91f364351fbc7ec952e24b759b8de515c16/docs/reference/guests.md) and [actual scalar validators](https://github.com/theaussiepom/homelab/blob/a559a91f364351fbc7ec952e24b759b8de515c16/blueprints/component_types.py) determine which values are accepted. The following explanations accompany the exact declaration records below:
+The compatible [guest contract](https://github.com/theaussiepom/homelab/blob/902229bd105dbd53169175c9f5d50735879564ef/docs/reference/guests.md) and [actual scalar validators](https://github.com/theaussiepom/homelab/blob/902229bd105dbd53169175c9f5d50735879564ef/blueprints/component_types.py) determine which values are accepted. The following explanations accompany the exact declaration records below:
 
 | Field group | Meaning, presence and constraints |
 | --- | --- |
