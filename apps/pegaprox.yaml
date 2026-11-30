@@ -66,6 +66,25 @@ secrets:
 monitoring:
   profile: docker-agent
 backup:
+  live_capture:
+    method: sqlcipher
+    key_file: pegaprox-db-key
+    databases:
+    - storage: config
+      path: pegaprox.db
+    excluded_paths:
+    - storage: config
+      path: syslog.db
+      reason: transient
+    - storage: config
+      path: syslog.db-wal
+      reason: transient
+    - storage: config
+      path: syslog.db-shm
+      reason: transient
+    - storage: config
+      path: syslog.db-journal
+      reason: transient
   include:
     config:
       category: state

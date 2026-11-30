@@ -61,6 +61,8 @@ secrets:
   probe:
     required: false
 backup:
+  live_capture:
+    method: mosquitto
   include:
     config:
       category: configuration

@@ -43,7 +43,8 @@ class ProfileDefinitionTests(unittest.TestCase):
         self.assertTrue(all('initialize' not in row for row in value['storage'].values()))
         self.assertEqual(value['backup'], {'include': {
             'data': {'category': 'state', 'capture': 'application-export'}},
-            'exclude': {'recordings': 'external-recordings'}})
+            'exclude': {'recordings': 'external-recordings'},
+            'live_capture': {'method':'leveldb','databases':[{'storage':'data','path':'scrypted.db'}]}})
         self.assertNotIn('connections', value)
         self.assertNotIn('devices', value)
         self.assertEqual(self.library['runtime_profiles']['scrypted']['containers']['scrypted']['user'], '0:0')

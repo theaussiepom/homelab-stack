@@ -51,6 +51,11 @@ health:
 monitoring:
   profile: docker-agent
 backup:
+  live_capture:
+    method: leveldb
+    databases:
+    - storage: data
+      path: scrypted.db
   include:
     data:
       category: state

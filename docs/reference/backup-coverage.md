@@ -5,7 +5,7 @@
 This catalogue states what each application needs for recovery. It does not report installed protection or a verified restore. App bindings connect profile storage roles to actual guest volumes or root-filesystem paths. Only bound optional roles produce paths. HomeLab lists generated runtime files individually; public source and Git cannot replace private credentials or encryption keys.
 
 - **files** identifies configuration files for capture. Verify the actual path and file ownership when preparing the installation.
-- **application-export** requires consistent application state. An operational job must have permission to pause the app’s existing services before capture; copying a directory while its writers run is insufficient.
+- **application-export** requires consistent application state. A live job uses the profile's supported export from a stable file view. The legacy mode requires explicit permission to pause the app; copying its changing directory is insufficient.
 - **database-export** requires the database’s native export procedure. Its live engine directory is excluded from selected file capture.
 - **transient** and **rebuildable** explicitly exclude a role from selected application recovery. Exclusion neither deletes the original data nor excludes an entire volume from native full-guest backup.
 - **external-recordings** excludes only Scrypted's separately mounted persistent recording store from its local-state capture. It does not classify recordings as rebuildable or claim an independent recording backup.
@@ -15,7 +15,7 @@ This catalogue states what each application needs for recovery. It does not repo
 | Producer | Required native recovery set | Configuration retained separately |
 | --- | --- | --- |
 | PostgreSQL | Preserve compatible native backups or logical exports, roles and globals, extensions, locale and version metadata, and keys. Verify the actual restored databases. | `/etc/postgresql` |
-| MariaDB | Select the framework live InnoDB export through site `backup.job.capture.database_live`, with minimum required schemas. It includes additional non-system schemas, separates application SQL from users/grants and plugin metadata, and refuses incompatible engines. Verify compatible isolated recovery and continued writes; database-only recovery does not include consumers’ files. See the [framework capture contract](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/backup.md#live-mariadb-export). | `/etc/mysql` |
+| MariaDB | Select the framework live InnoDB export through site `backup.job.capture.database_live`, with minimum required schemas. It includes additional non-system schemas, separates application SQL from users/grants and plugin metadata, and refuses incompatible engines. Verify compatible isolated recovery and continued writes; database-only recovery does not include consumers’ files. See the [framework capture contract](https://github.com/theaussiepom/homelab/blob/a559a91f364351fbc7ec952e24b759b8de515c16/docs/reference/backup.md#live-mariadb-export). | `/etc/mysql` |
 | InfluxDB | Preserve a native backup, organization, bucket and authentication information, and version and engine metadata. Verify queries and writes after restore. | `/etc/influxdb` |
 
 Each database owns its credentials and the procedure that keeps its export consistent. Another app’s database connection is not a backup producer. A configured root `backup.job` runs the supported native producers and coordinates the application capture window. Bare `backup:` installs no timer. Testing restores and maintaining the NAS and PBS server remain site responsibilities.
@@ -31,7 +31,7 @@ Each database owns its credentials and the procedure that keeps its export consi
 | MQTT | Preserve broker configuration, passwords and certificates, retained messages, durable sessions and quality-of-service persistence. Use a capture procedure that keeps the broker’s state consistent; do not publish synthetic device commands as a backup test. |
 | MQTT Explorer | Preserve saved connections and user-interface state, plus the separately managed broker account. Capturing the GUI does not back up the broker. |
 | Zigbee2MQTT | Preserve keys, devices, groups, databases and state, together with existing coordinator backups, hardware and firmware identity, and backup age. Routine capture must not issue radio or non-volatile-memory commands, reset the coordinator or activate a duplicate coordinator. |
-| Pi-hole | Recovery needs Teleporter or native exports and consistently captured configuration, SQLite databases and private state. The optional query-history volume is excluded by default and does not replace configuration recovery. Capturing the configuration requires explicit permission to pause the app’s services; do not assume DNS can be interrupted. |
+| Pi-hole | Preserve configuration, private state and a native copy of `gravity.db`. Live capture excludes query-history `pihole-FTL.db` and its journals from the configuration role as well as the separately classified query-history volume. The actual FTL path must match those exclusions. DNS stays running in live mode. |
 | Unbound | Preserve configuration, private control and server keys, and trust-anchor state. Device nodes, chroot nodes and cache can be rebuilt. The mixed runtime `var` role needs capture that accounts for the service’s changing state; do not guess which files matter. |
 | Music Assistant | Preserve provider identities, authentication and private app state, including consistent SQLite or native artifacts. A backup test must not issue playback or player commands. |
 | PegaProx | Preserve configuration, encryption keys, accounts and consistently captured encrypted SQLite data and other state. Application logs are excluded; database files alone cannot restore the key. |
@@ -41,6 +41,44 @@ Each database owns its credentials and the procedure that keeps its export consi
 | WiNet | Preserve managed options and runtime configuration, plus the required inverter and MQTT credentials. This profile has no separate storage volume; it still has protected configuration. |
 
 Database-only copies, one SQLite export taken while it is running, file-integrity checks and a successful PBS upload establish different facts. None alone proves that the related application and database can be restored together. Site verification must establish matching generations and independently recoverable credentials and keys. The profile’s capture classification does not claim that every vendor recovery export or service restore has already been performed.
+
+## Live capture methods
+
+The profile's `backup.live_capture` is a capability, not an automatic change
+to an existing site. Select `backup.job.capture.file_views: zfs` and prepare
+the dedicated restricted host capability described by the
+[framework live-backup contract](https://github.com/theaussiepom/homelab/blob/a559a91f364351fbc7ec952e24b759b8de515c16/docs/reference/live-backup.md).
+The existing [complete backup example](../../site.backup.example.yaml) keeps
+legacy selection; the framework's linked live example demonstrates the opt-in.
+
+| Profiles | Selected method and recovery boundary |
+| --- | --- |
+| Home Assistant variants | Export captured local Recorder SQLite with its WAL when no MariaDB relation is declared. With MariaDB, recover that native database separately and exclude stale local Recorder files. Configuration and media remain selected files. |
+| Music Assistant variants | Native SQLite copies of `auth.db` and `library.db`; preserve provider/authentication files alongside them. The two database copies are not one database transaction. |
+| PegaProx | Native SQLCipher copy of `pegaprox.db` with the matching managed runtime key, using the installed image's connector. Exclude transient `syslog.db` and journals. No key generation or plaintext fallback. |
+| Scrypted | Native LevelDB copy of the captured `scrypted.db` directory using the installed image's library. Excluded NAS recordings remain outside this archive; no plugin/server startup or camera commands. |
+| MQTT | One persistence signal, then require a fresh persistence file before the file snapshot. The broker stays running; a stale file fails without retrying the signal. |
+| Bitwarden / Authentik | File views plus references derived from the preceding native database export. Required local files must exist and predate that export. Same-guest pairing and changes during the interval refuse; this is not a distributed transaction. |
+| Node-RED variants | Capture persisted flows, credentials, settings and files. Memory context is not recoverable from a file archive. Filesystem context includes only its last flushed state; validate the configured store and flush interval separately. |
+| Zigbee2MQTT | Capture existing data and coordinator-backup files. Check backup age and hardware identity during recovery; no fresh radio backup, restart or coordinator commands are issued. |
+| Traefik, Unbound, WiNet, MQTT Explorer, Renovate, Zabbix | Selected configuration/state files from a stable view. External databases retain their native producers; runtime-only memory is not included. |
+| CloudBeaver variants | Explicit pause exception for the H2 workspace. Resume immediately after its local capture, before waiting on another guest or uploading. |
+
+### First installation
+
+Prepare the restricted host key, owning ZFS file datasets, supported installed
+formats and dedicated staging capacity before enabling a schedule. Raw native
+database volumes and excluded recordings cannot supply file views. Profile
+validation and offline compilation do not verify host permissions, snapshot
+visibility or a service restore.
+
+### Later deployments
+
+Ordinary CD updates backup tooling and coverage without replacing application
+images or data. Start a cutover with `schedule.enabled: false`; qualify a
+controlled capture, encrypted readback and isolated restore before enabling
+the schedule through CD. Preserve existing keys, failed records and PBS
+history. There is no fallback pause for an unsupported live method.
 
 ## Exact profile storage dispositions
 
@@ -244,7 +282,7 @@ before CD can start and check the app.
 #### Rebuild the Node-RED health wrapper
 
 The reusable wrapper is versioned as
-[`node-red-healthcheck.js`](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/proxmox/applications/node-red-healthcheck.js).
+[`node-red-healthcheck.js`](https://github.com/theaussiepom/homelab/blob/a559a91f364351fbc7ec952e24b759b8de515c16/proxmox/applications/node-red-healthcheck.js).
 Use the same framework revision selected by this Stack. During recovery,
 separately prepare that file at the app's bound `healthcheck` storage source
 before CD. The profile mounts it read-only at `/healthcheck.js`; it reads the

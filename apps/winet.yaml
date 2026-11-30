@@ -39,5 +39,7 @@ secrets:
 monitoring:
   profile: docker-agent
 backup:
+  live_capture:
+    method: files
   include: {}
   exclude: {}

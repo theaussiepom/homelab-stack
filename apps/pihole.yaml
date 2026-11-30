@@ -78,6 +78,24 @@ health:
 monitoring:
   profile: docker-agent
 backup:
+  live_capture:
+    method: sqlite
+    databases:
+    - storage: config
+      path: gravity.db
+    excluded_paths:
+    - storage: config
+      path: pihole-FTL.db
+      reason: transient
+    - storage: config
+      path: pihole-FTL.db-wal
+      reason: transient
+    - storage: config
+      path: pihole-FTL.db-shm
+      reason: transient
+    - storage: config
+      path: pihole-FTL.db-journal
+      reason: transient
   include:
     config:
       category: state

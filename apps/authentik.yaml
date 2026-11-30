@@ -89,6 +89,9 @@ secrets:
 monitoring:
   profile: docker-agent
 backup:
+  live_capture:
+    method: files
+    database_files: authentik-files
   include:
     media:
       category: state
