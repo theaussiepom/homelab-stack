@@ -80,7 +80,7 @@ A wildcard listener accepts connections within the declared app network. A port 
 
 ## Storage
 
-The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
+The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
 
 | Role | Required | Target | Type / access | Fresh initializer |
 | --- | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ No direct app secret role is declared.
 
 ## Application properties
 
-These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/app-properties.md).
+These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/app-properties.md).
 
 | Property | Presence / default | Meaning / constraint |
 | --- | --- | --- |
@@ -151,11 +151,15 @@ Keep the same app, service and project identities, writable storage paths and cr
 
 Follow [Start here](../../start-here.md) to set up the commands, then run the [library checks](../../testing.md). After an authorized deployment, check the service’s endpoint, authentication and selected integrations. Compilation alone does not verify them.
 
-Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/proxmox/applications/component_runtime.py).
+Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/proxmox/applications/component_runtime.py).
 
 ## Backup coverage
 
 See the [storage classifications and capture requirements](../backup-coverage.md#unbound) and [PBS backup guide](../../backup.md). A declared classification does not prove that a backup is installed or that a restore has succeeded.
+
+## Live backup selection
+
+This profile supplies the `files` capture method. It is used only when the site selects live file views; adding the profile alone does not change an existing backup job. See [live methods and recovery limits](../backup-coverage.md#live-capture-methods) for the required host capability, this method's behavior and verification boundary. The exact supplied fields are in [Declaration records](#declaration-backup-live-capture).
 
 ## Declaration records
 
@@ -271,3 +275,5 @@ These are the complete supplied fields in [unbound.yaml](../../../apps/unbound.y
 | <a id="declaration-backup-include-server-cert-capture"></a>`backup.include.server_cert.capture` | `"files"` |
 | <a id="declaration-backup-exclude"></a>`backup.exclude` | `object` |
 | <a id="declaration-backup-exclude-dev"></a>`backup.exclude.dev` | `"transient"` |
+| <a id="declaration-backup-live-capture"></a>`backup.live_capture` | `object` |
+| <a id="declaration-backup-live-capture-method"></a>`backup.live_capture.method` | `"files"` |

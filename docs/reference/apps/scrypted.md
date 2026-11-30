@@ -110,6 +110,10 @@ The [recovery catalogue](../backup-coverage.md#scrypted) classifies local `data`
 
 Run the [library checks](../../testing.md), including the real example compiler integration. Source tests, hosted CI, deployment and service acceptance remain separate evidence.
 
+## Live backup selection
+
+This profile supplies the `leveldb` capture method. It is used only when the site selects live file views; adding the profile alone does not change an existing backup job. See [live methods and recovery limits](../backup-coverage.md#live-capture-methods) for the required host capability, this method's behavior and verification boundary. The exact supplied fields are in [Declaration records](#declaration-backup-live-capture).
+
 ## Declaration records
 
 These are the complete supplied fields in [scrypted.yaml](../../../apps/scrypted.yaml). They describe reusable definition values, not arbitrary instance overrides. [Declaration records](../declaration-records.md) explains the notation. The documentation tests compare these rows with the loaded profile.
@@ -167,3 +171,6 @@ These are the complete supplied fields in [scrypted.yaml](../../../apps/scrypted
 | <a id="declaration-backup-include-data-capture"></a>`backup.include.data.capture` | `"application-export"` |
 | <a id="declaration-backup-exclude"></a>`backup.exclude` | `object` |
 | <a id="declaration-backup-exclude-recordings"></a>`backup.exclude.recordings` | `"external-recordings"` |
+| <a id="declaration-backup-live-capture"></a>`backup.live_capture` | `object` |
+| <a id="declaration-backup-live-capture-method"></a>`backup.live_capture.method` | `"leveldb"` |
+| <a id="declaration-backup-live-capture-databases"></a>`backup.live_capture.databases` | `[{"storage": "data", "path": "scrypted.db"}]` |

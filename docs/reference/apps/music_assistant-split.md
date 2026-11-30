@@ -21,7 +21,7 @@ The complete reusable declaration is [music_assistant-split.yaml](../../../apps/
 
 ## Application requirements
 
-This variant adds `stream_interface` for the player listener. It retains the base profile’s [public HTTPS prerequisites](music_assistant.md#application-requirements); the common [adapter source-selection rule](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/app-properties.md#music-assistant) also permits that declared stream role as the public probe’s source. This does not move either local listener or create routing to ingress.
+This variant adds `stream_interface` for the player listener. It retains the base profile’s [public HTTPS prerequisites](music_assistant.md#application-requirements); the common [adapter source-selection rule](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/app-properties.md#music-assistant) also permits that declared stream role as the public probe’s source. This does not move either local listener or create routing to ingress.
 
 The web address comes from `web_interface`; the player bind and published address come from `stream_interface`. The existing helper checks settings through the selected data root before startup; it does not reset streaming providers. The declared latest image policy is intentional and remains distinct from digest-pinned profiles.
 
@@ -92,7 +92,7 @@ The web listener binds to `web_interface` on TCP8095; player streaming binds to 
 
 ## Storage
 
-The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
+The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
 
 | Role | Required | Target | Type / access | Fresh initializer |
 | --- | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ No direct app secret role is declared.
 
 ## Application properties
 
-These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/app-properties.md).
+These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/app-properties.md).
 
 This adapter accepts no application property keys. It rejects unknown keys and provides no way to pass arbitrary commands, environment variables or mounts.
 
@@ -150,11 +150,15 @@ Keep the same app, service and project identities, writable storage paths and cr
 
 Follow [Start here](../../start-here.md) to set up the commands, then run the [library checks](../../testing.md). After an authorized deployment, check the service’s endpoint, authentication and selected integrations. Compilation alone does not verify them.
 
-Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/proxmox/applications/component_runtime.py).
+Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/proxmox/applications/component_runtime.py).
 
 ## Backup coverage
 
 See the [storage classifications and capture requirements](../backup-coverage.md#music_assistant-split) and [PBS backup guide](../../backup.md). A declared classification does not prove that a backup is installed or that a restore has succeeded.
+
+## Live backup selection
+
+This profile supplies the `sqlite` capture method. It is used only when the site selects live file views; adding the profile alone does not change an existing backup job. See [live methods and recovery limits](../backup-coverage.md#live-capture-methods) for the required host capability, this method's behavior and verification boundary. The exact supplied fields are in [Declaration records](#declaration-backup-live-capture).
 
 ## Declaration records
 
@@ -220,3 +224,6 @@ Complete values from [music_assistant-split.yaml](../../../apps/music_assistant-
 | <a id="declaration-backup-include-data-category"></a>`backup.include.data.category` | `"state"` |
 | <a id="declaration-backup-include-data-capture"></a>`backup.include.data.capture` | `"application-export"` |
 | <a id="declaration-backup-exclude"></a>`backup.exclude` | `{}` |
+| <a id="declaration-backup-live-capture"></a>`backup.live_capture` | `object` |
+| <a id="declaration-backup-live-capture-method"></a>`backup.live_capture.method` | `"sqlite"` |
+| <a id="declaration-backup-live-capture-databases"></a>`backup.live_capture.databases` | `[{"storage": "data", "path": "auth.db"}, {"storage": "data", "path": "library.db"}]` |

@@ -23,7 +23,7 @@ The complete reusable declaration is [traefik.yaml](../../../apps/traefik.yaml).
 
 Although secret roles and properties are structurally conditional, the current supported runtime binds both provider and ACME and requires the proxmox_token role for the provider and the cloudflare_dns_token role for ACME. No Docker socket, arbitrary provider or raw route file override is exposed.
 
-The optional `cloudflare-source` exposure policy adds the framework-owned local middleware and requires `cloudflare_origin_token`. Use the canonical [private-role inventory](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/identity-and-secrets.md#adapter-private-roles) at this selection point. Bind the existing token through a protected secret source; normal CD mounts its bytes as a root-owned read-only file rather than exposing them through Traefik dynamic configuration or API output; its header name and internal allowlist belong to site policy. The plugin checks socket sources, sanitizes visitor headers and bounds address-feed refresh/failure behavior. See the framework [middleware contract](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/policies.md#cloudflare-source-boundary).
+The optional `cloudflare-source` exposure policy adds the framework-owned local middleware and requires `cloudflare_origin_token`. Use the canonical [private-role inventory](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/identity-and-secrets.md#adapter-private-roles) at this selection point. Bind the existing token through a protected secret source; normal CD mounts its bytes as a root-owned read-only file rather than exposing them through Traefik dynamic configuration or API output; its header name and internal allowlist belong to site policy. The plugin checks socket sources, sanitizes visitor headers and bounds address-feed refresh/failure behavior. See the framework [middleware contract](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/policies.md#cloudflare-source-boundary).
 
 Deploy route restrictions before opening the ingress frontend firewall in a later deployment. Validate the actual selected Traefik image, internal access, public TLS and visitor identity after CD; source checks alone do not establish service acceptance.
 
@@ -96,7 +96,7 @@ listener set updates Traefik's static configuration through CD.
 
 ## Storage
 
-The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
+The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
 
 | Role | Required | Target | Type / access | Fresh initializer |
 | --- | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ Keep secret values outside Git. A file or environment reference identifies where
 
 ## Application properties
 
-These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/app-properties.md).
+These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/app-properties.md).
 
 | Property | Presence / default | Meaning / constraint |
 | --- | --- | --- |
@@ -170,11 +170,15 @@ Keep the same app, service and project identities, writable storage paths and cr
 
 Follow [Start here](../../start-here.md) to set up the commands, then run the [library checks](../../testing.md). After an authorized deployment, check the service’s endpoint, authentication and selected integrations. Compilation alone does not verify them.
 
-Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/proxmox/applications/component_runtime.py).
+Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/proxmox/applications/component_runtime.py).
 
 ## Backup coverage
 
 See the [storage classifications and capture requirements](../backup-coverage.md#traefik) and [PBS backup guide](../../backup.md). A declared classification does not prove that a backup is installed or that a restore has succeeded.
+
+## Live backup selection
+
+This profile supplies the `files` capture method. It is used only when the site selects live file views; adding the profile alone does not change an existing backup job. See [live methods and recovery limits](../backup-coverage.md#live-capture-methods) for the required host capability, this method's behavior and verification boundary. The exact supplied fields are in [Declaration records](#declaration-backup-live-capture).
 
 ## Declaration records
 
@@ -255,6 +259,8 @@ These are the complete supplied fields in [traefik.yaml](../../../apps/traefik.y
 | <a id="declaration-backup-include-certs-category"></a>`backup.include.certs.category` | `"state"` |
 | <a id="declaration-backup-include-certs-capture"></a>`backup.include.certs.capture` | `"application-export"` |
 | <a id="declaration-backup-exclude"></a>`backup.exclude` | `{}` |
+| <a id="declaration-backup-live-capture"></a>`backup.live_capture` | `object` |
+| <a id="declaration-backup-live-capture-method"></a>`backup.live_capture.method` | `"files"` |
 
 ## Authentik registration protection
 

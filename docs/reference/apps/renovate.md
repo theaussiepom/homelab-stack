@@ -57,7 +57,7 @@ These are the only writable container mounts. The root filesystem is read-only, 
 | `connections.database` | Required PostgreSQL connection on TCP 5432 with `readiness: start`, to the explicit database owner in the same deployment context. | Derives PGHOST/PGPORT and ordering; no credentials are duplicated in this binding. |
 | Producer `properties.application_database` | Required for this composition; exactly `{app: CONSUMER_ID}` on the selected PostgreSQL app. | Derives a narrowly scoped HBA entry and consumes the same protected database-password reference. |
 
-Unknown properties are rejected. Omission, null or an empty value cannot disable a required input. The framework's [Renovate contract](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/renovate.md) owns validation and database lifecycle behavior.
+Unknown properties are rejected. Omission, null or an empty value cannot disable a required input. The framework's [Renovate contract](https://github.com/theaussiepom/homelab/blob/4e0935923fd78b7edf5f5acae01163bf00d0a224/docs/reference/renovate.md) owns validation and database lifecycle behavior.
 
 ## Protected inputs
 
@@ -92,6 +92,10 @@ The [profile integration tests](../../../tests/test_profile_examples.py) exercis
 ## Backup coverage
 
 See [Renovate recovery coverage](../backup-coverage.md#renovate). Scratch and downloaded tools are excluded as transient/rebuildable. The private overlay and database ownership receipt are configuration; PostgreSQL's native export covers the role and CE database. Independently retain the App key and licence. An isolated CE restore has not been verified.
+
+## Live backup selection
+
+This profile supplies the `files` capture method. It is used only when the site selects live file views; adding the profile alone does not change an existing backup job. See [live methods and recovery limits](../backup-coverage.md#live-capture-methods) for the required host capability, this method's behavior and verification boundary. The exact supplied fields are in [Declaration records](#declaration-backup-live-capture).
 
 ## Declaration records
 
@@ -156,3 +160,5 @@ The following supplied values come from [renovate.yaml](../../../apps/renovate.y
 | <a id="declaration-backup-exclude"></a>`backup.exclude` | `object` |
 | <a id="declaration-backup-exclude-scratch"></a>`backup.exclude.scratch` | `"transient"` |
 | <a id="declaration-backup-exclude-cache"></a>`backup.exclude.cache` | `"rebuildable"` |
+| <a id="declaration-backup-live-capture"></a>`backup.live_capture` | `object` |
+| <a id="declaration-backup-live-capture-method"></a>`backup.live_capture.method` | `"files"` |

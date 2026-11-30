@@ -91,6 +91,12 @@ health:
 monitoring:
   profile: docker-agent
 backup:
+  live_capture:
+    method: sqlite
+    databases:
+    - storage: config
+      path: home-assistant_v2.db
+      when: local-recorder
   include:
     config:
       category: state

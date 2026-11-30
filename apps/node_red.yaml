@@ -54,6 +54,8 @@ health:
 monitoring:
   profile: docker-agent
 backup:
+  live_capture:
+    method: files
   include:
     data:
       category: state

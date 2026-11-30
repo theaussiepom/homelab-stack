@@ -76,6 +76,9 @@ secrets:
 monitoring:
   profile: docker-agent
 backup:
+  live_capture:
+    method: files
+    database_files: bitwarden-attachments
   include:
     data:
       category: state

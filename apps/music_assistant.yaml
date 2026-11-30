@@ -57,6 +57,13 @@ health:
 monitoring:
   profile: docker-agent
 backup:
+  live_capture:
+    method: sqlite
+    databases:
+    - storage: data
+      path: auth.db
+    - storage: data
+      path: library.db
   include:
     data:
       category: state
