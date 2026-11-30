@@ -15,7 +15,7 @@ This catalogue states what each application needs for recovery. It does not repo
 | Producer | Required native recovery set | Configuration retained separately |
 | --- | --- | --- |
 | PostgreSQL | Preserve compatible native backups or logical exports, roles and globals, extensions, locale and version metadata, and keys. Verify the actual restored databases. | `/etc/postgresql` |
-| MariaDB | Select the framework live InnoDB export through site `backup.job.capture.database_live`, with minimum required schemas. It includes additional non-system schemas, separates application SQL from users/grants and plugin metadata, and refuses incompatible engines. Verify compatible isolated recovery and continued writes; database-only recovery does not include consumers’ files. See the [framework capture contract](https://github.com/theaussiepom/homelab/blob/20f25ff9e5ab455d0417c358f863428ce8e93cc5/docs/reference/backup.md#live-mariadb-export). | `/etc/mysql` |
+| MariaDB | Select the framework live InnoDB export through site `backup.job.capture.database_live`, with minimum required schemas. It includes additional non-system schemas, separates application SQL from users/grants and plugin metadata, and refuses incompatible engines. Verify compatible isolated recovery and continued writes; database-only recovery does not include consumers’ files. See the [framework capture contract](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/docs/reference/backup.md#live-mariadb-export). | `/etc/mysql` |
 | InfluxDB | Preserve a native backup, organization, bucket and authentication information, and version and engine metadata. Verify queries and writes after restore. | `/etc/influxdb` |
 
 Each database owns its credentials and the procedure that keeps its export consistent. Another app’s database connection is not a backup producer. A configured root `backup.job` runs the supported native producers and coordinates the application capture window. Bare `backup:` installs no timer. Testing restores and maintaining the NAS and PBS server remain site responsibilities.
@@ -244,7 +244,7 @@ before CD can start and check the app.
 #### Rebuild the Node-RED health wrapper
 
 The reusable wrapper is versioned as
-[`node-red-healthcheck.js`](https://github.com/theaussiepom/homelab/blob/20f25ff9e5ab455d0417c358f863428ce8e93cc5/proxmox/applications/node-red-healthcheck.js).
+[`node-red-healthcheck.js`](https://github.com/theaussiepom/homelab/blob/182f70c6ca2a44b3cd4c2445d55ac9321fc5c375/proxmox/applications/node-red-healthcheck.js).
 Use the same framework revision selected by this Stack. During recovery,
 separately prepare that file at the app's bound `healthcheck` storage source
 before CD. The profile mounts it read-only at `/healthcheck.js`; it reads the
