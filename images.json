@@ -103,5 +103,10 @@
     "repository": "ghcr.io/koush/scrypted",
     "tag": "latest",
     "digest": null
+  },
+  "windfront": {
+    "repository": "ghcr.io/nerivec/zigbee2mqtt-windfront",
+    "tag": "2.15.5",
+    "digest": "sha256:b7faccac4e0da28dd19f53ec842ad6ed2f7da56630aadd626be2ba642d288235"
   }
 }

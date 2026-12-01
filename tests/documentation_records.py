@@ -5,6 +5,7 @@ loader and validator own acceptance; documentation cells own the statements test
 """
 
 DEFINITIONS = {
+    ('app_profiles', 'windfront'): ('apps/windfront.yaml', 'docs/reference/apps/windfront.md'),
     ('app_profiles', 'homeassistant-upstream-bound'): ('apps/homeassistant-upstream-bound.yaml', 'docs/reference/apps/homeassistant-upstream-bound.md'),
     ('app_profiles', 'scrypted'): ('apps/scrypted.yaml', 'docs/reference/apps/scrypted.md'),
     ('app_profiles', 'renovate'): ('apps/renovate.yaml', 'docs/reference/apps/renovate.md'),
@@ -48,8 +49,8 @@ REGISTRATIONS = {
     'policies.transport': (),
     'bundles': (),
     'backup_profiles': ('pbs-client',),
-    'software': ('cloudbeaver-server-image', 'scrypted-images', 'renovate-images', 'pbs-client', 'docker', 'curl', 'network-tools', 'yaml-parser', 'mariadb-client', 'postgresql', 'mariadb', 'influxdb', 'homeassistant-custom-images', 'node_red-custom-images', 'bitwarden-images', 'cloudbeaver-images', 'pihole-images', 'unbound-images', 'authentik-images', 'traefik-images', 'zabbix-images', 'mqtt-images', 'mqtt_explorer-images', 'music_assistant-images', 'pegaprox-images', 'zigbee2mqtt-images', 'winet-images', 'homeassistant-upstream-images', 'node_red-upstream-images'),
-    'runtime_profiles': ('cloudbeaver-server', 'scrypted', 'renovate', 'container-host', 'homeassistant', 'node_red', 'bitwarden', 'cloudbeaver', 'pihole', 'unbound', 'authentik', 'traefik', 'zabbix', 'mqtt', 'mqtt_explorer', 'music_assistant', 'pegaprox', 'zigbee2mqtt', 'winet', 'homeassistant-mdns', 'native-postgresql', 'native-mariadb', 'native-influxdb'),
+    'software': ('windfront-images', 'cloudbeaver-server-image', 'scrypted-images', 'renovate-images', 'pbs-client', 'docker', 'curl', 'network-tools', 'yaml-parser', 'mariadb-client', 'postgresql', 'mariadb', 'influxdb', 'homeassistant-custom-images', 'node_red-custom-images', 'bitwarden-images', 'cloudbeaver-images', 'pihole-images', 'unbound-images', 'authentik-images', 'traefik-images', 'zabbix-images', 'mqtt-images', 'mqtt_explorer-images', 'music_assistant-images', 'pegaprox-images', 'zigbee2mqtt-images', 'winet-images', 'homeassistant-upstream-images', 'node_red-upstream-images'),
+    'runtime_profiles': ('windfront', 'cloudbeaver-server', 'scrypted', 'renovate', 'container-host', 'homeassistant', 'node_red', 'bitwarden', 'cloudbeaver', 'pihole', 'unbound', 'authentik', 'traefik', 'zabbix', 'mqtt', 'mqtt_explorer', 'music_assistant', 'pegaprox', 'zigbee2mqtt', 'winet', 'homeassistant-mdns', 'native-postgresql', 'native-mariadb', 'native-influxdb'),
     'health_profiles': ('adapter-ready',),
     'authentication_profiles': ('cloudbeaver-forward-auth', 'cloudbeaver-oidc', 'pegaprox-oidc', 'node-red-retained-oidc', 'zabbix-saml'),
     'monitoring_profiles': ('linux-agent', 'docker-agent', 'postgresql-agent', 'mariadb-agent', 'influxdb-agent'),

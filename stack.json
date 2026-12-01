@@ -94,6 +94,9 @@
     },
     "cloudbeaver-forward-auth": {
       "source": "apps/cloudbeaver-forward-auth.yaml"
+    },
+    "windfront": {
+      "source": "apps/windfront.yaml"
     }
   },
   "guest_templates": {
@@ -286,6 +289,11 @@
     "cloudbeaver-server-image": {
       "images": {
         "cloudbeaver": "cloudbeaver"
+      }
+    },
+    "windfront-images": {
+      "images": {
+        "windfront": "windfront"
       }
     }
   },
@@ -547,6 +555,16 @@
             "ALL"
           ],
           "user": "8978:8978",
+          "no_new_privileges": true
+        }
+      }
+    },
+    "windfront": {
+      "containers": {
+        "windfront": {
+          "memory_mib": 96,
+          "cpu_limit": 0.5,
+          "pids_limit": 64,
           "no_new_privileges": true
         }
       }

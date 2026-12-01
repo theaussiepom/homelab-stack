@@ -15,7 +15,7 @@ This catalogue states what each application needs for recovery. It does not repo
 | Producer | Required native recovery set | Configuration retained separately |
 | --- | --- | --- |
 | PostgreSQL | Preserve compatible native backups or logical exports, roles and globals, extensions, locale and version metadata, and keys. Verify the actual restored databases. | `/etc/postgresql` |
-| MariaDB | Select the framework live InnoDB export through site `backup.job.capture.database_live`, with minimum required schemas. It includes additional non-system schemas, separates application SQL from users/grants and plugin metadata, and refuses incompatible engines. Verify compatible isolated recovery and continued writes; database-only recovery does not include consumers’ files. See the [framework capture contract](https://github.com/theaussiepom/homelab/blob/902229bd105dbd53169175c9f5d50735879564ef/docs/reference/backup.md#live-mariadb-export). | `/etc/mysql` |
+| MariaDB | Select the framework live InnoDB export through site `backup.job.capture.database_live`, with minimum required schemas. It includes additional non-system schemas, separates application SQL from users/grants and plugin metadata, and refuses incompatible engines. Verify compatible isolated recovery and continued writes; database-only recovery does not include consumers’ files. See the [framework capture contract](https://github.com/theaussiepom/homelab/blob/5768fa4d45ecc4591e06c79efacc4f38beaae5b7/docs/reference/backup.md#live-mariadb-export). | `/etc/mysql` |
 | InfluxDB | Preserve a native backup, organization, bucket and authentication information, and version and engine metadata. Verify queries and writes after restore. | `/etc/influxdb` |
 
 Each database owns its credentials and the procedure that keeps its export consistent. Another app’s database connection is not a backup producer. A configured root `backup.job` runs the supported native producers and coordinates the application capture window. Bare `backup:` installs no timer. Testing restores and maintaining the NAS and PBS server remain site responsibilities.
@@ -47,7 +47,7 @@ Database-only copies, one SQLite export taken while it is running, file-integrit
 The profile's `backup.live_capture` is a capability, not an automatic change
 to an existing site. Select `backup.job.capture.file_views: zfs` and prepare
 the dedicated restricted host capability described by the
-[framework live-backup contract](https://github.com/theaussiepom/homelab/blob/902229bd105dbd53169175c9f5d50735879564ef/docs/reference/live-backup.md).
+[framework live-backup contract](https://github.com/theaussiepom/homelab/blob/5768fa4d45ecc4591e06c79efacc4f38beaae5b7/docs/reference/live-backup.md).
 The existing [complete backup example](../../site.backup.example.yaml) keeps
 legacy selection; the framework's linked live example demonstrates the opt-in.
 
@@ -282,7 +282,7 @@ before CD can start and check the app.
 #### Rebuild the Node-RED health wrapper
 
 The reusable wrapper is versioned as
-[`node-red-healthcheck.js`](https://github.com/theaussiepom/homelab/blob/902229bd105dbd53169175c9f5d50735879564ef/proxmox/applications/node-red-healthcheck.js).
+[`node-red-healthcheck.js`](https://github.com/theaussiepom/homelab/blob/5768fa4d45ecc4591e06c79efacc4f38beaae5b7/proxmox/applications/node-red-healthcheck.js).
 Use the same framework revision selected by this Stack. During recovery,
 separately prepare that file at the app's bound `healthcheck` storage source
 before CD. The profile mounts it read-only at `/healthcheck.js`; it reads the
@@ -388,3 +388,11 @@ No declared storage roles. Preserve the individually owned runtime inputs and th
 | `cache` — `/opt/containerbase` | Excluded: rebuildable | None |
 
 The framework includes the sealed private environment and PostgreSQL application-database ownership record in their respective configuration inventories. PostgreSQL's native database export contains Renovate's database and role. Keep the GitHub App private key, licence and terms acceptance in protected recovery custody. A cache rebuild is not a database restore; isolated CE recovery has not been verified.
+
+### windfront
+
+[Application reference](apps/windfront.md) · [Definition](../../apps/windfront.yaml)
+
+No declared storage roles.
+
+WindFront declares no persistent storage roles. Its generated proxy configuration and image selection are rebuild inputs; the ordinary enrolled guest also captures its managed runtime file. Zigbee databases, network keys and coordinator backups remain owned by each Zigbee2MQTT backend. Capturing this UI does not recover either radio network.

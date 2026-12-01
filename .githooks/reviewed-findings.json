@@ -1,23 +1,23 @@
 [
   {
     "path": "stack.json",
-    "sha256": "eaa74c7211c851f240d20b586d80ad37e40e58f8ff7acc7c6ace8b737261dda2",
+    "sha256": "9f2a7c1328569c28d94914c6e803e8345bf948c83652f31736ac2451a0776a62",
     "rule": "generic-api-key",
-    "line": 559,
+    "line": 577,
     "reason": "SHA256 of the public postgresql vendor signing key, verified against the vendor.asc asset bytes referenced by this exact library; not a credential."
   },
   {
     "path": "stack.json",
-    "sha256": "eaa74c7211c851f240d20b586d80ad37e40e58f8ff7acc7c6ace8b737261dda2",
+    "sha256": "9f2a7c1328569c28d94914c6e803e8345bf948c83652f31736ac2451a0776a62",
     "rule": "generic-api-key",
-    "line": 564,
+    "line": 582,
     "reason": "SHA256 of the public mariadb vendor signing key, verified against the vendor.asc asset bytes referenced by this exact library; not a credential."
   },
   {
     "path": "stack.json",
-    "sha256": "eaa74c7211c851f240d20b586d80ad37e40e58f8ff7acc7c6ace8b737261dda2",
+    "sha256": "9f2a7c1328569c28d94914c6e803e8345bf948c83652f31736ac2451a0776a62",
     "rule": "generic-api-key",
-    "line": 569,
+    "line": 587,
     "reason": "SHA256 of the public influxdb vendor signing key, verified against the vendor.asc asset bytes referenced by this exact library; not a credential."
   }
 ]
