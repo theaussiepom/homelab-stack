@@ -150,6 +150,8 @@ See the [storage classifications and capture requirements](../backup-coverage.md
 
 This profile supplies the `sqlite` capture method. It is used only when the site selects live file views; adding the profile alone does not change an existing backup job. See [live methods and recovery limits](../backup-coverage.md#live-capture-methods) for the required host capability, this method's behavior and verification boundary. The exact supplied fields are in [Declaration records](#declaration-backup-live-capture).
 
+Live capture excludes only `.cache/pulse_capture` beneath the bound data directory. Music Assistant recreates this private audio-capture runtime directory, including its Unix socket and PCM FIFOs. Provider settings, authentication, both SQLite databases and other cache paths remain selected. Selecting this profile update through normal CD changes backup coverage; it does not delete the runtime directory or stop playback. See the [runtime-path evidence and limits](../backup-coverage.md#music-runtime-exclusion).
+
 ## Declaration records
 
 These are the complete supplied fields in [music_assistant.yaml](../../../apps/music_assistant.yaml), including named role objects. An `object` row introduces the fields below it; `{}` means an explicitly empty mapping. Quoted values are strings, and lists preserve declaration order. These are **profile definition values**. Site apps can change only the inputs their contract accepts. [Reading declaration records](../declaration-records.md) explains omission, binding, ownership and the compatible types. The tests compare this table with the loaded profile definition.
@@ -214,3 +216,4 @@ These are the complete supplied fields in [music_assistant.yaml](../../../apps/m
 | <a id="declaration-backup-live-capture"></a>`backup.live_capture` | `object` |
 | <a id="declaration-backup-live-capture-method"></a>`backup.live_capture.method` | `"sqlite"` |
 | <a id="declaration-backup-live-capture-databases"></a>`backup.live_capture.databases` | `[{"storage": "data", "path": "auth.db"}, {"storage": "data", "path": "library.db"}]` |
+| <a id="declaration-backup-live-capture-excluded-paths"></a>`backup.live_capture.excluded_paths` | `[{"storage": "data", "path": ".cache/pulse_capture", "reason": "transient"}]` |

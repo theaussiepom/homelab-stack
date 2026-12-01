@@ -3,6 +3,7 @@ import hashlib
 import copy
 import json
 import os
+import socket
 from pathlib import Path
 import sys
 import tempfile
@@ -70,6 +71,51 @@ class BackupProfileTests(unittest.TestCase):
                                  {'category': 'state', 'capture': 'application-export'})
         self.assertEqual(self.library['app_profiles']['pihole']['backup']['exclude']['database'], 'transient')
         self.assertEqual(self.library['app_profiles']['bitwarden']['backup']['exclude']['logs'], 'transient')
+
+    def test_music_runtime_pipes_are_excluded_without_hiding_state_or_other_special_files(self):
+        """Exercise actual intake and archive arguments with both loaded Music profiles."""
+        import backup_capture
+        import backup_live
+        import backup_worker
+        for name in ('music_assistant', 'music_assistant-split'):
+            with self.subTest(profile=name), tempfile.TemporaryDirectory(prefix='ma-', dir='/tmp') as temporary:
+                root = Path(temporary).resolve()
+                pulse = root/'.cache/pulse_capture'; pulse.mkdir(parents=True)
+                sibling = root/'.cache/pulse_capture-old'; sibling.mkdir()
+                retained = {'auth.db': b'auth', 'library.db': b'library',
+                            'settings.json': b'provider identities',
+                            '.cache/other': b'other cache',
+                            '.cache/pulse_capture-old/state': b'sibling state'}
+                for path, value in retained.items(): (root/path).write_bytes(value)
+                os.mkfifo(pulse/'capture.pcm')
+                with socket.socket(socket.AF_UNIX) as endpoint:
+                    endpoint.bind(str(pulse/'native'))
+                    profile = self.library['app_profiles'][name]
+                    app = {'adapter':profile['adapter'], 'live_capture':profile['backup']['live_capture'],
+                           'storage':{'data':{'path':str(root), 'kind':'directory',
+                               'include':True, 'capture':'application-export'}},
+                           'configuration':{}, 'runtime_files':[], 'databases':[]}
+                    value = {'configuration':{}, 'applications':{'music':app}}
+                    selected = backup_capture.normalize(value)
+                    self.assertEqual(selected['exclude'], [str(pulse)])
+                    self.assertEqual(backup_live.paths(app)['databases'],
+                                     [str(root/'auth.db'), str(root/'library.db')])
+                    limits = {'max_files':100, 'max_bytes':1024}
+                    observed = backup_worker.inventory(selected['include'], selected['exclude'], limits)
+                    self.assertEqual(observed['bytes'], sum(map(len, retained.values())))
+                    command = backup_capture.archive(selected, root/'unused.tar')
+                    self.assertEqual([v for v in command if v.startswith('--exclude=')],
+                                     ['--exclude='+str(pulse).lstrip('/')])
+                    self.assertIn('--anchored', command); self.assertIn('--no-wildcards', command)
+                    # A sibling or unclassified path retains the unchanged refusal.
+                    for unexpected in (sibling/'capture.pcm', root/'unclassified.pcm'):
+                        os.mkfifo(unexpected)
+                        with self.assertRaisesRegex(ValueError, 'contains a socket or device'):
+                            backup_worker.inventory(selected['include'], selected['exclude'], limits)
+                        unexpected.unlink()
+                    self.assertTrue((pulse/'capture.pcm').exists())
+                    self.assertTrue((pulse/'native').exists())
+                    self.assertEqual({p:(root/p).read_bytes() for p in retained}, retained)
 
     def test_complete_operational_example_keeps_dag_and_binds_job_network_and_staging(self):
         original = component_plan.resolve(ROOT, ROOT/'site.example.yaml')

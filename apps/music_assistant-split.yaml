@@ -68,6 +68,10 @@ backup:
       path: auth.db
     - storage: data
       path: library.db
+    excluded_paths:
+    - storage: data
+      path: .cache/pulse_capture
+      reason: transient
   include:
     data:
       category: state
