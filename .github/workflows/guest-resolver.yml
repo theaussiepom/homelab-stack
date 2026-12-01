@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 135
     steps:
     - name: Setup
-      uses: theaussiepom/homelab/.github/actions/guest-setup@2266510c5b7bdd9d5d0ff7ee6941b5dfe8c80ecf
+      uses: theaussiepom/homelab/.github/actions/guest-setup@8702de988e7c9485485ab4e2a7af64f98b5a456e
       timeout-minutes: 45
     - name: Recover pending deployment
       timeout-minutes: 45
@@ -46,7 +46,7 @@ jobs:
       run: '"$HOMELAB_CONFIG_PYTHON" framework-source/blueprints/guest_recovery.py --stack stack-source --site-root . --disabled "$DISABLED" --guest "$GUEST" --mode pending'
       id: recover
     - name: Infrastructure
-      uses: theaussiepom/homelab/.github/actions/guest-phase@2266510c5b7bdd9d5d0ff7ee6941b5dfe8c80ecf
+      uses: theaussiepom/homelab/.github/actions/guest-phase@8702de988e7c9485485ab4e2a7af64f98b5a456e
       timeout-minutes: 45
       with:
         guest: resolver
@@ -55,7 +55,7 @@ jobs:
         APPLICATION_SSH_KEY: ${{ secrets.APPLICATION_SSH_KEY }}
         PROXMOX_APP_TOKEN: ${{ secrets.PROXMOX_APP_TOKEN }}
     - name: Prepare
-      uses: theaussiepom/homelab/.github/actions/guest-phase@2266510c5b7bdd9d5d0ff7ee6941b5dfe8c80ecf
+      uses: theaussiepom/homelab/.github/actions/guest-phase@8702de988e7c9485485ab4e2a7af64f98b5a456e
       timeout-minutes: 45
       with:
         guest: resolver
@@ -64,7 +64,7 @@ jobs:
         APPLICATION_SSH_KEY: ${{ secrets.APPLICATION_SSH_KEY }}
         PROXMOX_APP_TOKEN: ${{ secrets.PROXMOX_APP_TOKEN }}
     - name: Unbound
-      uses: theaussiepom/homelab/.github/actions/guest-phase@2266510c5b7bdd9d5d0ff7ee6941b5dfe8c80ecf
+      uses: theaussiepom/homelab/.github/actions/guest-phase@8702de988e7c9485485ab4e2a7af64f98b5a456e
       timeout-minutes: 45
       with:
         guest: resolver
@@ -84,7 +84,7 @@ jobs:
       if: always()
       continue-on-error: true
       timeout-minutes: 5
-      uses: theaussiepom/homelab/.github/actions/guest-cleanup@2266510c5b7bdd9d5d0ff7ee6941b5dfe8c80ecf
+      uses: theaussiepom/homelab/.github/actions/guest-cleanup@8702de988e7c9485485ab4e2a7af64f98b5a456e
       with:
         guest: resolver
         phase: infrastructure
