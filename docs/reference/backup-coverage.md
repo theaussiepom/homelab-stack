@@ -54,7 +54,7 @@ legacy selection; the framework's linked live example demonstrates the opt-in.
 | Profiles | Selected method and recovery boundary |
 | --- | --- |
 | Home Assistant variants | Export captured local Recorder SQLite with its WAL when no MariaDB relation is declared. With MariaDB, recover that native database separately and exclude stale local Recorder files. Configuration and media remain selected files. |
-| Music Assistant variants | Native SQLite copies of `auth.db` and `library.db`; preserve provider/authentication files alongside them. The two database copies are not one database transaction. |
+| Music Assistant variants | Native SQLite copies of `auth.db` and `library.db`; preserve provider/authentication files alongside them. Exclude only the transient `.cache/pulse_capture` runtime subtree. The two database copies are not one database transaction. |
 | PegaProx | Native SQLCipher copy of `pegaprox.db` with the matching managed runtime key, using the installed image's connector. Exclude transient `syslog.db` and journals. No key generation or plaintext fallback. |
 | Scrypted | Native LevelDB copy of the captured `scrypted.db` directory using the installed image's library. Excluded NAS recordings remain outside this archive; no plugin/server startup or camera commands. |
 | MQTT | One persistence signal, then require a fresh persistence file before the file snapshot. The broker stays running; a stale file fails without retrying the signal. |
@@ -63,6 +63,12 @@ legacy selection; the framework's linked live example demonstrates the opt-in.
 | Zigbee2MQTT | Capture existing data and coordinator-backup files. Check backup age and hardware identity during recovery; no fresh radio backup, restart or coordinator commands are issued. |
 | Traefik, Unbound, WiNet, MQTT Explorer, Renovate, Zabbix | Selected configuration/state files from a stable view. External databases retain their native producers; runtime-only memory is not included. |
 | CloudBeaver variants | Explicit pause exception for the H2 workspace. Resume immediately after its local capture, before waiting on another guest or uploading. |
+
+### Music runtime exclusion
+
+Both Music Assistant profiles exclude `.cache/pulse_capture` relative to their bound `data` role in live mode. The [upstream capture helper](https://github.com/music-assistant/server/blob/2.10.14/music_assistant/helpers/pulse_capture.py) creates a private PulseAudio daemon socket and PCM FIFOs there, removes the runtime tree on shutdown, and removes stale pipes when launching a new daemon. These process communication endpoints are recreated rather than restored. The exclusion leaves provider/authentication files, SQLite databases, other cache paths and similarly named sibling directories selected. Unexpected sockets or devices anywhere else still fail the existing backup intake check.
+
+This is a literal path exclusion through the existing live-capture contract, not a directory cleanup or a playback operation. Updating the library selection changes coverage through normal CD; readiness and a later scheduled capture remain separate target evidence. Source tests exercise real FIFO/socket entries and preserve the refusal outside the selected subtree; they do not prove a new capture or restore on a deployed Music instance.
 
 ### First installation
 
