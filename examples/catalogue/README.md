@@ -43,3 +43,5 @@ The public automation examples, Unbound without a storage mount, new database GU
 Start with [the source environment](../../docs/guides/first-configuration.md) and select one actual file with `compile.py --check`; validation never runs its native actions. Each profile page explains the selected fields, first-use prerequisites, later deployment effects and refusals.
 
 [Home Assistant through HTTPS](home-web.yaml) is a complete synthetic composition showing the instance, profile, guest interface role, named endpoint and exposure target together. See [composition](../../docs/guides/compose-a-site.md#follow-a-web-connection-through-the-configuration) and [consumer migration](../../docs/guides/images-and-updates.md#migrate-an-existing-consumer).
+
+| [windfront](../../docs/reference/apps/windfront.md) | [Two existing backends](windfront.yaml) | Fresh UI; existing radios remain independent. |

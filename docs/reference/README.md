@@ -65,3 +65,5 @@ The registration authority is [stack.json](../../stack.json); [images.json](../.
 [Backup coverage for every profile](backup-coverage.md) identifies the state to preserve, required native database exports and explicit exclusions for transient or rebuildable data. The [PBS backup guide](../backup.md) explains client preparation, operational schedules and their prerequisites.
 
 The [PBS client backup profile](backup-profiles.md) lists its selected software and exact guest configuration paths.
+
+- [WindFront](apps/windfront.md): shared UI for two existing Zigbee APIs.

@@ -1,0 +1,194 @@
+schema: homelab-components-v1
+kind: site
+contexts:
+  lab:
+    backend: proxmox-lxc
+    node: example-node
+    api_endpoint:
+      external: proxmox
+    trust:
+      ca_file: /etc/example/ca.pem
+      known_hosts: /etc/example/known_hosts
+    credentials:
+      api_token: api
+      ssh_private_key: ssh
+    paths:
+      state_root: /var/lib/example/state
+      backup_directory: /mnt/example/backups
+      backup_mount: /mnt/example
+      backup_source: nas.example.invalid:/backups
+    protected_guests: []
+    ssh_public_keys: []
+    dns_servers:
+    - external: resolver
+networks:
+  services:
+    context: lab
+    cidr: 198.18.20.0/24
+    bridge: vmbr-example
+    vlan: 220
+    gateway: 198.18.20.1
+storage:
+  local:
+    context: lab
+    pool: example-local
+guests:
+  edge:
+    context: lab
+    template: base
+    lifecycle: fresh
+    identity:
+      vmid: 880
+      hostname: example-windfront
+    template_file_id: example:vztmpl/debian.tar.zst
+    root_storage: local
+    interfaces:
+      primary:
+        network: services
+        slot: 0
+        mac: 02:00:00:20:00:10
+        address:
+          mode: static
+          value: 198.18.20.10
+        default_route: true
+        ipv6: manual
+    network_policy:
+    - policy: deployment
+      endpoints:
+        runner:
+          external: runner
+    - policy: downloads
+      address_groups:
+        internet: internet
+    - policy: zigbee_api
+      endpoints:
+        backend:
+          external: zigbee_one
+    - policy: zigbee_api
+      endpoints:
+        backend:
+          external: zigbee_two
+    control_interface: primary
+    compose_projects: {}
+apps:
+  ui:
+    profile: windfront
+    guest: edge
+    lifecycle: fresh
+    interfaces:
+      web_interface:
+        interface: primary
+      private_interface:
+        scope: app-network
+        network: default
+      primary_interface:
+        interface: primary
+      secondary_interface:
+        interface: primary
+    properties:
+      instances:
+      - connection: primary
+        name: Floor one
+      - connection: secondary
+        name: Floor two
+domains: {}
+external_endpoints:
+  proxmox:
+    protocol: https
+    address: 192.0.2.10
+    port: 8006
+  resolver:
+    protocol: udp
+    address: 192.0.2.53
+    port: 53
+  runner:
+    protocol: tcp
+    address: 198.18.20.2
+    port: 22
+  zigbee_one:
+    protocol: http
+    address: 198.18.20.81
+    port: 8099
+  zigbee_two:
+    protocol: http
+    address: 198.18.20.82
+    port: 8099
+identity_providers: {}
+secret_sources:
+  api:
+    type: file
+    path: /run/example/api-token
+  ssh:
+    type: file
+    path: /run/example/ssh-key
+accounts: {}
+devices: {}
+evidence: {}
+connections:
+  primary:
+    consumer:
+      app: ui
+      connection: primary
+    target:
+      external: zigbee_one
+    source_interface: primary_interface
+  secondary:
+    consumer:
+      app: ui
+      connection: secondary
+    target:
+      external: zigbee_two
+    source_interface: secondary_interface
+exposures: {}
+images: {}
+host_aliases: {}
+address_groups:
+  internet:
+    members:
+    - 0.0.0.0/0
+policies:
+  network:
+    deployment:
+      rules:
+      - direction: in
+        proto: tcp
+        source:
+          endpoint: runner
+        port:
+          endpoint: runner
+        comment: Deployment SSH
+    downloads:
+      rules:
+      - direction: out
+        proto: tcp
+        port: 80,443
+        destination:
+          address_group: internet
+        comment: Package and image downloads
+    recursive_dns:
+      rules:
+      - direction: out
+        proto: udp
+        port: '53'
+        destination:
+          address_group: internet
+        comment: Recursive DNS
+      - direction: out
+        proto: tcp
+        port: '53'
+        destination:
+          address_group: internet
+        comment: Recursive DNS
+    zigbee_api:
+      rules:
+      - direction: out
+        proto: tcp
+        destination:
+          endpoint: backend
+        port:
+          endpoint: backend
+        comment: Selected Zigbee API
+  transport: {}
+  tls: {}
+  middlewares: {}
+  authentication: {}

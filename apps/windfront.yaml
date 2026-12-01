@@ -1,0 +1,53 @@
+schema: homelab-components-v1
+kind: app-profile
+adapter: windfront
+display_name: Zigbee WindFront
+interfaces:
+  web_interface:
+    required: true
+    accepts: [guest-interface]
+  private_interface:
+    required: true
+    accepts: [app-network]
+  primary_interface:
+    required: true
+    accepts: [guest-interface]
+  secondary_interface:
+    required: true
+    accepts: [guest-interface]
+listeners:
+  web_listener:
+    service: windfront
+    namespace: app-network
+    interface: private_interface
+    bind: wildcard
+    protocol: tcp
+    port: 8080
+    publish:
+      scope: guest-interface
+      interface: web_interface
+      port: 8088
+endpoints:
+  web_endpoint:
+    listener: web_listener
+    protocol: http
+    via: web_interface
+connections:
+  primary:
+    type: http
+    required: true
+  secondary:
+    type: http
+    required: true
+software: [docker, curl, windfront-images]
+runtime: [container-host, windfront]
+health:
+  ready:
+    profile: adapter-ready
+monitoring:
+  profile: docker-agent
+backup:
+  live_capture:
+    method: files
+  include: {}
+  exclude: {}
