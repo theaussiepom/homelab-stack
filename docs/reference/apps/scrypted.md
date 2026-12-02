@@ -97,7 +97,7 @@ HomeLab does not silently reset decoder choices, initialise missing state, chang
 
 ## Backup coverage
 
-The [recovery catalogue](../backup-coverage.md#scrypted) classifies local `data` as state captured with `application-export`. Enrolling the guest in PBS requires the normal protected backup inputs and explicit permission to pause Scrypted for a consistent capture. The NAS `recordings` role is excluded as `external-recordings`; that exclusion does not mean the recordings are transient or rebuildable, and makes no independent backup claim. See [PBS backups](../../backup.md).
+The [recovery catalogue](../backup-coverage.md#scrypted) classifies local `data` as state captured with `application-export`. Enrolling the guest requires the normal protected backup inputs. A job selecting live ZFS file views uses this profile's LevelDB method without pausing Scrypted; the legacy capture mode instead requires explicit permission to pause the owned service. The NAS `recordings` role is excluded as `external-recordings`; that exclusion does not mean the recordings are transient or rebuildable, and makes no independent backup claim. See [PBS backups](../../backup.md) and [live selection](#live-backup-selection).
 
 ## Invalid cases and verification
 
