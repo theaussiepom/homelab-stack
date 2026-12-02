@@ -45,3 +45,5 @@ Start with [the source environment](../../docs/guides/first-configuration.md) an
 [Home Assistant through HTTPS](home-web.yaml) is a complete synthetic composition showing the instance, profile, guest interface role, named endpoint and exposure target together. See [composition](../../docs/guides/compose-a-site.md#follow-a-web-connection-through-the-configuration) and [consumer migration](../../docs/guides/images-and-updates.md#migrate-an-existing-consumer).
 
 | [windfront](../../docs/reference/apps/windfront.md) | [Two existing backends](windfront.yaml) | Fresh UI; existing radios remain independent. |
+
+[Protected Pi-hole administration](pihole-forward-auth.yaml) demonstrates explicit forward authentication with an interface-bound backend and no separate Pi-hole password. CloudBeaver and MariaDB are optional scaffold inherited from the database-console composition, not Pi-hole prerequisites. It is source-only; verify SSO and network restrictions after deployment.

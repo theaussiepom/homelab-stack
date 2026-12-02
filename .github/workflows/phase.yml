@@ -94,7 +94,7 @@ permissions:
   contents: read
 jobs:
   run:
-    uses: theaussiepom/homelab/.github/workflows/guest-phase.yml@8702de988e7c9485485ab4e2a7af64f98b5a456e
+    uses: theaussiepom/homelab/.github/workflows/guest-phase.yml@d70507c5e5a17d72c987838874da41d8ee289f99
     with:
       disabled: ${{ inputs.disabled }}
       runner_labels: ${{ inputs.runner_labels }}
