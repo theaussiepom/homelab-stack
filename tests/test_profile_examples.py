@@ -26,6 +26,7 @@ def no_native(*args, **kwargs):
 
 def compile_examples():
     paths = {path for path, _ in [*PROFILE_EXAMPLES.values(), *CREATION_EXAMPLES.values()]}
+    paths.add('examples/catalogue/pihole-forward-auth.yaml')
     results = {}
     with patch('subprocess.run', side_effect=no_native), \
          patch('subprocess.check_output', side_effect=no_native), \
@@ -38,6 +39,29 @@ def compile_examples():
 
 
 class ProfileExampleIntegrations(unittest.TestCase):
+    def test_pihole_authentication_example_retains_proxy_and_backend_restrictions(self):
+        import render
+        from component_traffic import Flow, permits
+        path = 'examples/catalogue/pihole-forward-auth.yaml'
+        plan, _ = self.examples[path]
+        config = component_lower.runtime_config(plan, 'administration')
+        services = {k: v for project in render.compositions(config).values()
+                    for k, v in project['services'].items()}
+        env = services['filtering']['environment']
+        self.assertEqual(env['FTLCONF_webserver_api_password'], '')
+        self.assertEqual(env['FTLCONF_webserver_port'], '198.18.20.81:80')
+        registration = plan.resolved['apps']['identity']['settings']['forward_blueprints']['filtering']
+        self.assertEqual(registration['origin'], 'https://dns.example.invalid')
+        self.assertEqual(registration['admission_group'], 'Database operators')
+        rules = component_lower.provider_config(plan, 'administration')['guest']['rules']
+        self.assertTrue(permits(rules, 'in', Flow('198.18.20.200', '198.18.20.81', 'tcp', 80), 'net0'))
+        self.assertFalse(permits(rules, 'in', Flow('198.18.20.99', '198.18.20.81', 'tcp', 80), 'net0'))
+        for key in ('forward_auth', 'origin'):
+            self.invalid_source(path, lambda value, key=key: value['apps']['filtering'].pop(key),
+                                ComponentError, 'component.authentication')
+        self.invalid_source(path, lambda value: value['exposures']['filtering'].update(middlewares=[]),
+                            ComponentError, 'component.authentication')
+
     def test_retained_monitoring_profile_and_identity_share_saml_trust(self):
         import hashlib
         import ssl
