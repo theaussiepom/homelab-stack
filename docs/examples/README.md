@@ -17,7 +17,7 @@ Source tests also exercise unsupported roles, collisions, unselected dependencie
 
 ## Every profile, including variants
 
-The [complete profile-composition index](../../examples/catalogue/README.md) maps all 21 registered selections to a canonical YAML file and app ID. Those sources are tested through real resolution and packet generation. They show specific dependencies and retained prerequisites; independent selection does not mean dependency-free installation.
+The [complete profile-composition index](../../examples/catalogue/README.md) maps every registered selection to a canonical YAML file and app ID. Those sources are tested through real resolution and packet generation. They show specific dependencies and retained prerequisites; independent selection does not mean dependency-free installation.
 
 ## PBS client preparation
 

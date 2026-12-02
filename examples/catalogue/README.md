@@ -27,7 +27,7 @@ These complete example configurations use invented inputs. You can check them of
 | [music_assistant](../../docs/reference/apps/music_assistant.md) | [music.yaml](music.yaml) | `music` |
 | [music_assistant-split](../../docs/reference/apps/music_assistant-split.md) | [music-split.yaml](music-split.yaml) | `music` |
 | [pegaprox](../../docs/reference/apps/pegaprox.md) | [edge-management.yaml](edge-management.yaml) | `manager` |
-| [renovate](../../docs/reference/apps/renovate.md) | [renovate.yaml](renovate.yaml), app `renovate` | Fresh CE with an explicitly owned PostgreSQL database; hourly repository scans. |
+| [renovate](../../docs/reference/apps/renovate.md) | [renovate.yaml](renovate.yaml) | `renovate` |
 | [postgresql](../../docs/reference/apps/postgresql.md) | [native-databases.yaml](native-databases.yaml) | `postgresql` |
 | [zigbee2mqtt](../../docs/reference/apps/zigbee2mqtt.md) | [messaging-radio.yaml](messaging-radio.yaml) | `radio` |
 | [winet](../../docs/reference/apps/winet.md) | [messaging-radio.yaml](messaging-radio.yaml) | `telemetry` |
@@ -35,6 +35,11 @@ These complete example configurations use invented inputs. You can check them of
 | [node_red](../../docs/reference/apps/node_red.md) | [new-automation.yaml](new-automation.yaml) | `node_red` |
 | [cloudbeaver-forward-auth](../../docs/reference/apps/cloudbeaver-forward-auth.md) | [database-forward-auth.yaml](database-forward-auth.yaml) | `administration` |
 | [cloudbeaver-mariadb-admin](../../docs/reference/apps/cloudbeaver-mariadb-admin.md) | [database-guis.yaml](database-guis.yaml) | `administration` |
+| [windfront](../../docs/reference/apps/windfront.md) | [windfront.yaml](windfront.yaml) | `ui` |
+
+The Windfront composition creates a fresh UI while its two existing radio backends remain independently owned.
+
+The Renovate composition creates a fresh CE instance with an explicitly owned PostgreSQL database and hourly repository scans.
 
 The separate [fresh InfluxDB web example](new-influxdb-web.yaml) creates the native server and its optional web socket with distinct addresses. It does not initialize an organization, bucket or token, or grant browser access.
 
@@ -44,6 +49,5 @@ Start with [the source environment](../../docs/guides/first-configuration.md) an
 
 [Home Assistant through HTTPS](home-web.yaml) is a complete synthetic composition showing the instance, profile, guest interface role, named endpoint and exposure target together. See [composition](../../docs/guides/compose-a-site.md#follow-a-web-connection-through-the-configuration) and [consumer migration](../../docs/guides/images-and-updates.md#migrate-an-existing-consumer).
 
-| [windfront](../../docs/reference/apps/windfront.md) | [Two existing backends](windfront.yaml) | Fresh UI; existing radios remain independent. |
 
 [Protected Pi-hole administration](pihole-forward-auth.yaml) demonstrates explicit forward authentication with an interface-bound backend and no separate Pi-hole password. CloudBeaver and MariaDB are optional scaffold inherited from the database-console composition, not Pi-hole prerequisites. It is source-only; verify SSO and network restrictions after deployment.

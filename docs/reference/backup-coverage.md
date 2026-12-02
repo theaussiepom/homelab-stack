@@ -18,7 +18,7 @@ This catalogue states what each application needs for recovery. It does not repo
 | MariaDB | Select the framework live InnoDB export through site `backup.job.capture.database_live`, with minimum required schemas. It includes additional non-system schemas, separates application SQL from users/grants and plugin metadata, and refuses incompatible engines. Verify compatible isolated recovery and continued writes; database-only recovery does not include consumers’ files. See the [framework capture contract](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/backup.md#live-mariadb-export). | `/etc/mysql` |
 | InfluxDB | Preserve a native backup, organization, bucket and authentication information, and version and engine metadata. Verify queries and writes after restore. | `/etc/influxdb` |
 
-Each database owns its credentials and the procedure that keeps its export consistent. Another app’s database connection is not a backup producer. A configured root `backup.job` runs the supported native producers and coordinates the application capture window. Bare `backup:` installs no timer. Testing restores and maintaining the NAS and PBS server remain site responsibilities.
+Each database owns its credentials and the procedure that keeps its export consistent. Another app's database connection is not a backup producer. A configured root `backup.job` runs the supported native producers: the legacy mode coordinates a pause window, while [live capture](#live-capture-methods) follows database dependencies and records independent recovery closures. Bare `backup:` installs no timer. Testing restores and maintaining the NAS and PBS server remain site responsibilities.
 
 ## Application recovery notes
 
@@ -340,7 +340,7 @@ copy. The public helper cannot reproduce custom behavior that it does not contai
 | `data` — `/server/volume` | state | application-export |
 | `recordings` — `/nvr` | Excluded: external-recordings | None |
 
-Pause only the owned Scrypted service, with explicit backup permission, while capturing local configuration and database state. NAS recordings remain persistent data outside this local-state backup; the exclusion makes no claim that recordings are rebuildable or independently backed up.
+A live job uses the profile's LevelDB capture method from a stable ZFS file view without pausing Scrypted. Only the legacy capture mode pauses the owned Scrypted service, with explicit permission, while capturing local configuration and database state. NAS recordings remain persistent data outside this local-state backup; the exclusion makes no claim that recordings are rebuildable or independently backed up. See [live methods](#live-capture-methods).
 
 ### traefik
 

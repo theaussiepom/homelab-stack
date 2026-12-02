@@ -36,7 +36,7 @@ There is no template-specific installation. The guest and apps need a supported 
 
 ## Later deployments
 
-Changed template fields affect inheriting guests and selected runtime requirements can change which guest configurations pass deployment checks. [Execution limits](../templates.md#installation-and-later-changes) still refuse disk-block changes and unsupported changes to identities or data. CPU, memory and startup changes may interrupt service. Compare the resolved result and follow your site's protected workflow. Successful source checks do not verify the resulting guest or services.
+Changed template fields affect inheriting guests and selected runtime requirements can change which guest configurations pass deployment checks. [Execution limits](../templates.md#installation-and-later-changes) preserve disk/mount identities except for the explicitly supported PBS changes and guarded root/staging growth. Shrink, arbitrary data-volume resizing and unsupported identity/data changes remain refused. CPU, memory and startup changes may interrupt service. Compare the resolved result and follow your site's protected workflow. Successful source checks do not verify the resulting guest or services.
 
 ## Invalid cases
 

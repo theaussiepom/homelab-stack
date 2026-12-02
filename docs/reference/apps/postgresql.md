@@ -25,7 +25,7 @@ The native data path is the supported conventional cluster path; arbitrary reloc
 
 ## First installation
 
-On a supported new guest, select `lifecycle: fresh` to install and configure the native package. It does not infer application databases, user grants or data import. The creation source compiles; no live database commissioning was performed for this example.
+On a supported new guest, select `lifecycle: fresh` to install and configure the native package. It does not infer application databases, user grants or data import. The explicit `properties.application_database` opt-in below supports only the selected Renovate consumer's owned role/database; a connection alone creates nothing. The creation source compiles; no live database commissioning was performed for this example.
 
 For a complete example using the creation policy, see [examples/catalogue/new-native-databases.yaml](../../../examples/catalogue/new-native-databases.yaml), app `postgresql`. The example must resolve and generate deployment files successfully. These checks do not prove that the service has been deployed.
 
@@ -98,6 +98,15 @@ These are instance inputs under `apps.<id>.properties`, distinct from [reusable 
 | Property | Presence / default | Meaning / constraint |
 | --- | --- | --- |
 | client_access | Optional list, default empty | Supply at most 128 explicit rows. Each source is {app,interface}, selecting a named app and its interface role. The only supported values are database:all, user:all and method:scram-sha-256. Rows retain their authored order; a connection does not create an access grant. |
+| <a id="property-application-database"></a>`apps.<id>.properties.application_database` | Optional object; omitted creates no application database | Exactly `{app: renovate_instance}`. `app` is a required existing Renovate app ID bound to this PostgreSQL producer; null, empty and unknown fields are refused. Supports one consumer database per PostgreSQL app, not general database/account bootstrapping. The [framework contract](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/renovate.md) owns the relationship, required password reference and narrow HBA/grants. |
+
+Use the [complete Renovate composition](../../../examples/catalogue/renovate.yaml)
+for both producer and consumer. The PostgreSQL owner creates only absent,
+unowned database/role objects on the supported first-install path. Existing or
+partially created unowned objects refuse. Later runs preserve the same database,
+role and sealed password, verifying access without adoption, reset, rotation or
+data import. See [Renovate's lifecycle](renovate.md#later-deployments). Source
+compilation does not verify a live database or restore.
 
 ## Invalid cases
 

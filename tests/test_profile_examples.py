@@ -16,6 +16,7 @@ import compile as compiler
 import component_sources
 import component_lower
 from component_errors import ComponentError
+from test_documentation_navigation_helpers import table_cells
 sys.path[:0] = [str(ROOT / 'tests'), str(ROOT)]
 from profile_example_cases import PROFILE_EXAMPLES, CREATION_EXAMPLES
 
@@ -394,12 +395,22 @@ class ProfileExampleIntegrations(unittest.TestCase):
 
     def test_profile_selection_fragments_match_the_linked_single_source_authority(self):
         index = (ROOT / 'examples/catalogue/README.md').read_text()
+        tables = [block for block in index.split('\n\n')
+                  if block.startswith('| Profile | Complete source | App instance |\n')]
+        self.assertEqual(len(tables), 1)
+        rows = tables[0].splitlines()[2:]
+        self.assertEqual(len(rows), len(PROFILE_EXAMPLES))
         for profile, (path, instance) in PROFILE_EXAMPLES.items():
             with self.subTest(profile=profile):
                 page = (ROOT / 'docs/reference/apps' / (profile + '.md')).read_text()
                 self.assertIn('(../../../' + path + ')', page)
                 self.assertIn('`' + instance + '`', page)
-                self.assertIn('| [' + profile + ']', index)
+                selected = [table_cells(row) for row in rows if row.startswith('| [' + profile + '](')]
+                self.assertEqual(len(selected), 1)
+                self.assertEqual(len(selected[0]), 3)
+                relative = os.path.relpath(ROOT / path, ROOT / 'examples/catalogue')
+                self.assertIn('(' + relative + ')', selected[0][1])
+                self.assertEqual(selected[0][2], '`' + instance + '`')
                 found = re.findall(r'## Minimal usage\n.*?```yaml\n(.*?)```', page, re.S)
                 self.assertEqual(len(found), 1)
                 with tempfile.TemporaryDirectory() as tmp:
