@@ -76,6 +76,7 @@ guests:
     - policy: ingress_administration
     - policy: identity_web_out
     - policy: filtering_ingress_out
+    - policy: https_clients
   administration:
     context: lab
     template: docker
@@ -466,6 +467,14 @@ address_groups:
     - 0.0.0.0/0
 policies:
   network:
+    https_clients:
+      rules:
+      - direction: in
+        proto: tcp
+        source: 198.18.20.99/32
+        destination: 198.18.20.200/32
+        port: '443'
+        comment: Selected browser reaches the authenticated HTTPS front door
     deployment:
       rules:
       - direction: in

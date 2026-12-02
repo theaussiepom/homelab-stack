@@ -56,6 +56,9 @@ class ProfileExampleIntegrations(unittest.TestCase):
         rules = component_lower.provider_config(plan, 'administration')['guest']['rules']
         self.assertTrue(permits(rules, 'in', Flow('198.18.20.200', '198.18.20.81', 'tcp', 80), 'net0'))
         self.assertFalse(permits(rules, 'in', Flow('198.18.20.99', '198.18.20.81', 'tcp', 80), 'net0'))
+        ingress_rules = component_lower.provider_config(plan, 'ingress')['guest']['rules']
+        self.assertTrue(permits(ingress_rules, 'in', Flow('198.18.20.99', '198.18.20.200', 'tcp', 443), 'net0'))
+        self.assertFalse(permits(ingress_rules, 'in', Flow('198.18.20.98', '198.18.20.200', 'tcp', 443), 'net0'))
         for key in ('forward_auth', 'origin'):
             self.invalid_source(path, lambda value, key=key: value['apps']['filtering'].pop(key),
                                 ComponentError, 'component.authentication')
