@@ -6,7 +6,7 @@ Supply the minimal reusable guest defaults; applications can add their own softw
 
 ## Field meaning and constraints
 
-The compatible [guest contract](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/guests.md) and [actual scalar validators](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/blueprints/component_types.py) determine which values are accepted. The following explanations accompany the exact declaration records below:
+The compatible [guest contract](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/docs/reference/guests.md) and [actual scalar validators](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/blueprints/component_types.py) determine which values are accepted. The following explanations accompany the exact declaration records below:
 
 | Field group | Meaning, presence and constraints |
 | --- | --- |

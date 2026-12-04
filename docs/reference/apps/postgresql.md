@@ -77,7 +77,7 @@ Listeners use the declared interface or network namespace. Endpoints tell consum
 
 ## Storage
 
-The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
+The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
 
 | Role | Required | Target | Type / access | Fresh initializer |
 | --- | --- | --- | --- | --- |
@@ -93,12 +93,12 @@ No direct app secret role is declared.
 
 ## Application properties
 
-These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/app-properties.md).
+These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/docs/reference/app-properties.md).
 
 | Property | Presence / default | Meaning / constraint |
 | --- | --- | --- |
 | client_access | Optional list, default empty | Supply at most 128 explicit rows. Each source is {app,interface}, selecting a named app and its interface role. The only supported values are database:all, user:all and method:scram-sha-256. Rows retain their authored order; a connection does not create an access grant. |
-| <a id="property-application-database"></a>`apps.<id>.properties.application_database` | Optional object; omitted creates no application database | Exactly `{app: renovate_instance}`. `app` is a required existing Renovate app ID bound to this PostgreSQL producer; null, empty and unknown fields are refused. Supports one consumer database per PostgreSQL app, not general database/account bootstrapping. The [framework contract](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/renovate.md) owns the relationship, required password reference and narrow HBA/grants. |
+| <a id="property-application-database"></a>`apps.<id>.properties.application_database` | Optional object; omitted creates no application database | Exactly `{app: renovate_instance}`. `app` is a required existing Renovate app ID bound to this PostgreSQL producer; null, empty and unknown fields are refused. Supports one consumer database per PostgreSQL app, not general database/account bootstrapping. The [framework contract](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/docs/reference/renovate.md) owns the relationship, required password reference and narrow HBA/grants. |
 
 Use the [complete Renovate composition](../../../examples/catalogue/renovate.yaml)
 for both producer and consumer. The PostgreSQL owner creates only absent,
@@ -143,7 +143,7 @@ Keep the same app, service and project identities, writable storage paths and cr
 
 Follow [Start here](../../start-here.md) to set up the commands, then run the [library checks](../../testing.md). After an authorized deployment, check the service’s endpoint, authentication and selected integrations. Compilation alone does not verify them.
 
-Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/d70507c5e5a17d72c987838874da41d8ee289f99/proxmox/applications/component_runtime.py).
+Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/proxmox/applications/component_runtime.py).
 
 ## Backup coverage
 

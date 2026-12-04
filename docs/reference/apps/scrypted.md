@@ -81,9 +81,11 @@ Software: [`docker`](../software-and-runtime.md#registration-software-docker), [
 | --- | --- | --- | --- | --- |
 | `scrypted` | 4096 | 4 | 512 | `0:0` |
 
-The guest needs additional memory for its operating system. The container has no swap allowance beyond its memory limit, no graphics-device passthrough and no automatic restart. Resource limits contain failures; they do not prove a decoder is safe.
+The guest needs additional memory for its operating system. The container has no swap allowance beyond its memory limit and no graphics-device passthrough. Docker's `always` restart policy starts the existing container when Docker starts and restarts it after an unexpected exit. Resource limits contain failures; they do not prove a decoder is safe.
 
-The upstream `/init` entrypoint remains in place. Before the upstream server command runs, a fixed helper reads the database using Level only and checks the software decoder settings. It requires one global NVR decoder with `hwaccel: none` and `hwscalar: Software`; explicit hardware overrides and enabled OpenCL motion are refused. The helper loads no plugin or graphics code and changes no settings. Opening Level can update its normal lock and log files.
+The upstream `/init` entrypoint remains in place. On every container start, the existing mount helper first verifies the exact writable NAS source at `/nvr`. It is mounted read-only and uses the image's Python 3 and `findmnt`; no missing directory is created. Only after that check passes does a fixed helper read the database using Level and check the software decoder settings. It requires one global NVR decoder with `hwaccel: none` and `hwscalar: Software`; explicit hardware overrides and enabled OpenCL motion are refused. The helper loads no plugin or graphics code and changes no settings. Opening Level can update its normal lock and log files.
+
+The selected framework's [startup guide](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/proxmox/applications/SCRYPTED.md) describes these guards and their operating limits.
 
 ## First installation
 
@@ -92,6 +94,8 @@ This adapter starts prepared Scrypted state. It does not create an empty install
 ## Later deployments
 
 Keep the same app, service and Compose project identities, both storage bindings, numeric user and credentials. Ordinary CD maintains the declared runtime and repeats the storage and software-setting checks. A floating latest tag can select a different upstream image; it is not a digest pin or a promise of compatibility with a future image.
+
+Applying the automatic-start correction recreates the owned container, briefly interrupting recording and playback. Keep the guest's normal Docker service enabled. An expected restart policy and a healthy running server do not establish cold-start behavior; verify the guest or host startup separately under the applicable operating authority.
 
 HomeLab does not silently reset decoder choices, initialise missing state, change data ownership or recover an unavailable NAS. A failed guard leaves the service unstarted. Authorised target checks must separately establish login, camera connections, software decoding and recording continuity. Read [images and updates](../../guides/images-and-updates.md) before changing software.
 
