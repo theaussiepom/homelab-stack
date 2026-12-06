@@ -141,6 +141,21 @@ class ProfileExampleIntegrations(unittest.TestCase):
                         self.invalid_source(path,collide,ValueError,
                                             'Do not shadow the owned Community service name')
 
+    def test_edge_example_resolves_fallback_certificate_without_new_dns_or_routes(self):
+        path='examples/catalogue/edge-management.yaml'
+        plan,packets=self.examples[path]
+        app=plan.resolved['apps']['edge']
+        self.assertEqual(app['properties']['acme']['fallback_wildcard_domain'],'edge-zone')
+        self.assertEqual(app['settings']['acme']['fallback_wildcard_domain'],'example.invalid')
+        packet=json.loads(packets['edge']['files']['component-runtime.json'])
+        self.assertEqual(packet['applications']['edge']['settings']['acme']['fallback_wildcard_domain'],
+                         'example.invalid')
+        self.assertEqual({host for route in plan.resolved['routes']['edge'].values()
+                          for host in route['hosts']},{'manager.example.invalid'})
+        self.assertFalse(any('example.invalid' in records for records in plan.resolved['dns_records'].values()))
+        self.invalid_source(path,lambda value:value['domains'].pop('edge-zone'),
+                            ComponentError,'component.reference')
+
     def test_manager_provider_ca_is_explicit_and_preserves_native_oidc_and_image(self):
         path='examples/catalogue/edge-management.yaml'
         plan,packets=self.examples[path]
