@@ -30,7 +30,7 @@ Bind `web_interface`, `primary_interface` and `secondary_interface` to physical 
 
 Connections `primary` and `secondary` are required HTTP endpoint references. Both backends must expose `/api` with frontend support enabled. No readiness dependency is imposed: the UI can start before a backend and reconnect when it becomes available. Connections do not create firewall rules. The framework limits proxy traffic to these exact peers and paths rather than allowing arbitrary destinations.
 
-Supply `properties.instances` with two entries binding `connection: primary` and `connection: secondary` to distinct display `name` values. Names do not rename networks or devices. The [framework contract](https://github.com/theaussiepom/homelab/blob/ccc36c3e6a319ec0b63cf7a9892a9ce480e4922f/docs/reference/windfront.md) defines allowed characters, ordering, limits and errors. No credentials are embedded in browser configuration.
+Supply `properties.instances` with two entries binding `connection: primary` and `connection: secondary` to distinct display `name` values. Names do not rename networks or devices. The [framework contract](https://github.com/theaussiepom/homelab/blob/d235f36052ee152601ca634277a6d6b29489d5bd/docs/reference/windfront.md) defines allowed characters, ordering, limits and errors. No credentials are embedded in browser configuration.
 
 ## Software, resources and recovery
 
