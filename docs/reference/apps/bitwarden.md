@@ -74,7 +74,7 @@ The web listener accepts connections inside the private app network. Its explici
 
 ## Storage
 
-The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/42ebd9dd64eb7d08163a2e7227e34dd35d6a11d6/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
+The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
 
 | Role | Required | Target | Type / access | Fresh initializer |
 | --- | --- | --- | --- | --- |
@@ -100,11 +100,12 @@ Keep secret values outside Git. A file or environment reference identifies where
 
 ## Application properties
 
-These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/42ebd9dd64eb7d08163a2e7227e34dd35d6a11d6/docs/reference/app-properties.md).
+These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/app-properties.md).
 
 | Property | Presence / default | Meaning / constraint |
 | --- | --- | --- |
 | issuer | Required mapping | protocol is http or https; domain names a site domains entry. This metadata is separate from the HTTPS app origin. |
+| `domain_source` | Optional literal `origin` | Render the hostname from the selected HTTPS exposure into the running environment and verify the advertised endpoints. Without this selection, the sealed file's `BW_DOMAIN` must match the exposure. |
 | database_name | Required string | Use a nonempty name containing letters, digits or underscores. It must match the sealed runtime environment and selected MariaDB database. |
 | data_uid / data_gid | Required positive integers | 1..2147483647, matching existing numeric data ownership and private environment values. |
 
@@ -139,13 +140,19 @@ These reservations and limits determine whether the workloads fit on a guest. Th
 
 HomeLab maintains the existing vault, preserving its database, installation keys, data and selected protected runtime environment. Software and image changes follow the normal immutable manifest policy; no vault upgrade or credential rotation is implied. This profile requires `lifecycle: retained`: it updates an already HomeLab-managed instance and refuses creation or import.
 
+The [vault example](../../../examples/catalogue/vault.yaml) selects
+`domain_source: origin`. A planned hostname change recreates the vault container
+with the new environment while preserving its data and sealed inputs. Verify
+alternate sign-in and sync on the new HTTPS origin. Re-enrol vault WebAuthn
+credentials for the new hostname before relying on passkey sign-in.
+
 ### Check and update
 
 Keep the same app, service and project identities, writable storage paths and credential owners. Read [Images and updates](../../guides/images-and-updates.md) before changing software and [Troubleshooting](../../troubleshooting.md) for a refusal. Before an ordinary update, HomeLab checks the current ownership records, matching deployment state and preserved private inputs. Selecting a profile cannot clear a HOLD left by an unresolved operation or adopt data that HomeLab does not manage.
 
 Follow [Start here](../../start-here.md) to set up the commands, then run the [library checks](../../testing.md). After an authorized deployment, check the service’s endpoint, authentication and selected integrations. Compilation alone does not verify them.
 
-Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/42ebd9dd64eb7d08163a2e7227e34dd35d6a11d6/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/42ebd9dd64eb7d08163a2e7227e34dd35d6a11d6/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/42ebd9dd64eb7d08163a2e7227e34dd35d6a11d6/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/42ebd9dd64eb7d08163a2e7227e34dd35d6a11d6/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/42ebd9dd64eb7d08163a2e7227e34dd35d6a11d6/proxmox/applications/component_runtime.py).
+Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/proxmox/applications/component_runtime.py).
 
 ## Backup coverage
 
