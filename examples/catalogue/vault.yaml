@@ -151,6 +151,7 @@ apps:
     origin:
       exposure: vault
     properties:
+      domain_source: origin
       issuer:
         protocol: https
         domain: vault
