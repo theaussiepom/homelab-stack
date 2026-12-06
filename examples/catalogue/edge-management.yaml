@@ -166,6 +166,7 @@ apps:
         email: admin@example.invalid
         resolvers:
         - external: resolver
+        fallback_wildcard_domain: edge-zone
     secrets:
       cloudflare_dns_token: edge_cloudflare_dns_token
       proxmox_token: edge_proxmox_token
@@ -207,6 +208,7 @@ apps:
     origin:
       exposure: manager
 domains:
+  edge-zone: example.invalid
   manager: manager.example.invalid
   identity: sso.example.invalid
 external_endpoints:

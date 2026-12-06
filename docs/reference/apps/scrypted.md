@@ -85,7 +85,7 @@ The guest needs additional memory for its operating system. The container has no
 
 The upstream `/init` entrypoint remains in place. On every container start, the existing mount helper first verifies the exact writable NAS source at `/nvr`. It is mounted read-only and uses the image's Python 3 and `findmnt`; no missing directory is created. Only after that check passes does a fixed helper read the database using Level and check the software decoder settings. It requires one global NVR decoder with `hwaccel: none` and `hwscalar: Software`; explicit hardware overrides and enabled OpenCL motion are refused. The helper loads no plugin or graphics code and changes no settings. Opening Level can update its normal lock and log files.
 
-The selected framework's [startup guide](https://github.com/theaussiepom/homelab/blob/d235f36052ee152601ca634277a6d6b29489d5bd/proxmox/applications/SCRYPTED.md) describes these guards and their operating limits.
+The selected framework's [startup guide](https://github.com/theaussiepom/homelab/blob/42ebd9dd64eb7d08163a2e7227e34dd35d6a11d6/proxmox/applications/SCRYPTED.md) describes these guards and their operating limits.
 
 ## First installation
 
