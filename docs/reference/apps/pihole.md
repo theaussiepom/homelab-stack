@@ -80,7 +80,7 @@ A wildcard host listener can accept connections through interfaces other than th
 
 ## Storage
 
-The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
+The target is the path the app uses. Its [site binding](https://github.com/theaussiepom/homelab/blob/7a7695c9bea2f97b706d9b434efcc6b71737e0f5/docs/reference/storage.md#app-storage-bindings) selects the HomeLab-managed data on the guest. Read [preparation](../../guides/installation.md#prepare-a-consuming-site) before treating an existing directory as usable.
 
 | Role | Required | Target | Type / access | Fresh initializer |
 | --- | --- | --- | --- | --- |
@@ -101,9 +101,9 @@ No direct app secret role is declared.
 
 ## Application properties
 
-These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/app-properties.md).
+These are instance inputs under `apps.<id>.properties`, distinct from [reusable declaration values](#declaration-records). The selected adapter defines the [accepted fields, types and constraints](https://github.com/theaussiepom/homelab/blob/7a7695c9bea2f97b706d9b434efcc6b71737e0f5/docs/reference/app-properties.md).
 
-The optional `properties.web_authentication: forward-auth` delegates web authentication to an explicitly declared Authentik forward-auth route. It renders a persistent empty Pi-hole password; omission leaves the stored Pi-hole setting in control. Null, empty strings and other values are rejected. This mode requires the interface-bound web listener supplied by `pihole-web`, an owned HTTPS origin and `forward_auth`. The ordinary `pihole` profile cannot select it. Keep direct backend access restricted to ingress and retain the route's client admission policy. See the framework's [Pi-hole authentication contract](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/app-properties.md#pihole-web-authentication) for validation and reversal behavior.
+The optional `properties.web_authentication: forward-auth` delegates web authentication to an explicitly declared Authentik forward-auth route. It renders a persistent empty Pi-hole password; omission leaves the stored Pi-hole setting in control. Null, empty strings and other values are rejected. This mode requires the interface-bound web listener supplied by `pihole-web`, an owned HTTPS origin and `forward_auth`. The ordinary `pihole` profile cannot select it. Keep direct backend access restricted to ingress and retain the route's client admission policy. See the framework's [Pi-hole authentication contract](https://github.com/theaussiepom/homelab/blob/7a7695c9bea2f97b706d9b434efcc6b71737e0f5/docs/reference/app-properties.md#pihole-web-authentication) for validation and reversal behavior.
 
 The complete [protected DNS administration example](../../../examples/catalogue/pihole-forward-auth.yaml), app `filtering`, supplies the required route, Authentik registration, listener and network rules. The example also retains CloudBeaver and MariaDB from the database-console composition; those apps are optional scaffold, not Pi-hole prerequisites. Only its selected synthetic browser address can reach the HTTPS front door. Selecting this option recreates the Pi-hole container and briefly interrupts DNS. It preserves the existing data mounts, client groups, upstream and identity. Verify SSO, denied untrusted clients and DNS separately after deployment; source compilation does not establish live enforcement.
 
@@ -150,7 +150,7 @@ Keep the same app, service and project identities, writable storage paths and cr
 
 Follow [Start here](../../start-here.md) to set up the commands, then run the [library checks](../../testing.md). After an authorized deployment, check the service’s endpoint, authentication and selected integrations. Compilation alone does not verify them.
 
-Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/38de0fe5bc282ff1c9e7c263dd8ef5b5699e54d0/proxmox/applications/component_runtime.py).
+Framework: [lifecycle](https://github.com/theaussiepom/homelab/blob/7a7695c9bea2f97b706d9b434efcc6b71737e0f5/docs/reference/lifecycle.md), [property types](https://github.com/theaussiepom/homelab/blob/7a7695c9bea2f97b706d9b434efcc6b71737e0f5/docs/reference/app-properties.md), [app bindings](https://github.com/theaussiepom/homelab/blob/7a7695c9bea2f97b706d9b434efcc6b71737e0f5/docs/reference/apps.md) and [support](https://github.com/theaussiepom/homelab/blob/7a7695c9bea2f97b706d9b434efcc6b71737e0f5/docs/reference/support.md). Adapter trace: [runtime source](https://github.com/theaussiepom/homelab/blob/7a7695c9bea2f97b706d9b434efcc6b71737e0f5/proxmox/applications/component_runtime.py).
 
 ## Backup coverage
 
