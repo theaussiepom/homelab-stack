@@ -1,5 +1,6 @@
 """Documentation scenario index; bodies live only in the canonical YAML files."""
 PROFILE_EXAMPLES = {
+ 'thread-router': ('examples/catalogue/thread-router.yaml', 'router'),
  'windfront': ('examples/catalogue/windfront.yaml', 'ui'),
  'homeassistant-upstream-bound': ('examples/catalogue/existing-homeassistant-upstream.yaml', 'homeassistant'),
  'scrypted': ('examples/catalogue/scrypted.yaml', 'scrypted'),
