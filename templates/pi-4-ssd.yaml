@@ -1,0 +1,15 @@
+schema: homelab-components-v1
+kind: host-template
+platform:
+  board: raspberry-pi-4
+  architecture: aarch64
+  os: raspberry-pi-os
+  release: '13'
+resources:
+  cpu_cores: 4
+  memory_mib: 8192
+  os_reserve_mib: 512
+software:
+- pi-host
+monitoring:
+  profile: linux-agent

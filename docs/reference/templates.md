@@ -1,6 +1,10 @@
-# Guest templates
+# Guest and physical host templates
 
 [Documentation index](../README.md) · [Reference index](README.md)
+
+Physical hosts select the separate [Pi 4 SSD template](templates/pi-4-ssd.md)
+under `hosts.<id>.template`. Its flash/bootstrap boundary and hardware identity
+replace provider provisioning. The Proxmox template rules below apply to guests.
 
 Choose a template for reusable guest defaults. A site still supplies the provider context, lifecycle policy, VMID, hostname, template image and root storage. It also declares network interfaces, selects the control interface, and binds app data and Compose projects where needed. Templates allocate none of those values and select no app bundle.
 
@@ -23,6 +27,6 @@ The runtime reserves at least 256 MiB for the operating system. Selected apps, i
 
 ## Installation and later changes
 
-A template has no independent installation or service health operation. The guest and its apps follow the selected [lifecycle](https://github.com/theaussiepom/homelab/blob/14c9e28cd96c785f39016f85dcbbfa21fbe13a16/docs/reference/lifecycle.md). `fresh` is a supported creation policy retained for later updates to the same HomeLab-managed instance; `retained` requires genuine HomeLab ownership and refuses creation.
+A template has no independent installation or service health operation. The guest and its apps follow the selected [lifecycle](https://github.com/theaussiepom/homelab/blob/d1baf706420e7ca553b85854b5e8cd0596a5b6c2/docs/reference/lifecycle.md). `fresh` is a supported creation policy retained for later updates to the same HomeLab-managed instance; `retained` requires genuine HomeLab ownership and refuses creation.
 
-Changing CPU, memory or startup settings changes the declared infrastructure and can interrupt the guest. The [saved-plan policy](https://github.com/theaussiepom/homelab/blob/14c9e28cd96c785f39016f85dcbbfa21fbe13a16/docs/reference/lifecycle.md#infrastructure-plan-policy) requires an active planned guest and preserves disk/mount identities. It permits guarded grow-only changes to an owned ZFS root subvolume without a recording bind and to an owned PBS staging subvolume, alongside the explicitly supported PBS flag/staging-preparation changes. These are exact ownership, native readback and state-admission paths, not general data-volume resize support. Root growth preserves native protection; a submitted resize that later fails requires forward reconciliation rather than automatic shrink. Shrinking, replacement, data relocation, protection removal and adoption remain refused. Read [updates](../guides/images-and-updates.md) and [installation verification](../guides/installation.md) before operating.
+Changing CPU, memory or startup settings changes the declared infrastructure and can interrupt the guest. The [saved-plan policy](https://github.com/theaussiepom/homelab/blob/d1baf706420e7ca553b85854b5e8cd0596a5b6c2/docs/reference/lifecycle.md#infrastructure-plan-policy) requires an active planned guest and preserves disk/mount identities. It permits guarded grow-only changes to an owned ZFS root subvolume without a recording bind and to an owned PBS staging subvolume, alongside the explicitly supported PBS flag/staging-preparation changes. These are exact ownership, native readback and state-admission paths, not general data-volume resize support. Root growth preserves native protection; a submitted resize that later fails requires forward reconciliation rather than automatic shrink. Shrinking, replacement, data relocation, protection removal and adoption remain refused. Read [updates](../guides/images-and-updates.md) and [installation verification](../guides/installation.md) before operating.

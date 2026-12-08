@@ -290,10 +290,11 @@ class SharedDefinitionTests(unittest.TestCase):
 
     def test_registered_independent_adapters_public_variants_and_no_implicit_guest_graph(self):
         """Keep every profile independent and the shared catalogue closed."""
-        self.assertEqual(len(self.library['app_profiles']), 32)
+        self.assertEqual(len(self.library['app_profiles']), 33)
         self.assertEqual({v['adapter'] for v in self.library['app_profiles'].values()}, set(component_adapters.ADAPTERS))
         self.assertFalse({'guests', 'default_enabled', 'required_site_bindings'} & set(self.library))
         self.assertEqual(set(self.library['guest_templates']), {'base', 'docker'})
+        self.assertEqual(set(self.library['host_templates']), {'pi-4-ssd'})
 
     def test_image_catalogue_has_only_current_named_software_owners(self):
         images = json.loads((ROOT / 'images.json').read_text())

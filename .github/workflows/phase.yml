@@ -23,7 +23,7 @@ name: Guest phase
       APPLICATION_SSH_KEY:
         required: true
       PROXMOX_APP_TOKEN:
-        required: true
+        required: false
       authentik_oidc_client_1:
         required: false
       authentik_oidc_client_2:
@@ -94,7 +94,7 @@ permissions:
   contents: read
 jobs:
   run:
-    uses: theaussiepom/homelab/.github/workflows/guest-phase.yml@14c9e28cd96c785f39016f85dcbbfa21fbe13a16
+    uses: theaussiepom/homelab/.github/workflows/guest-phase.yml@d1baf706420e7ca553b85854b5e8cd0596a5b6c2
     with:
       disabled: ${{ inputs.disabled }}
       runner_labels: ${{ inputs.runner_labels }}

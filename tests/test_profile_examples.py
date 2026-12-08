@@ -402,7 +402,9 @@ class ProfileExampleIntegrations(unittest.TestCase):
                 self.assertEqual(plan.resolved['apps'][instance]['profile'], profile)
                 self.assertEqual(set(packets), set(plan.resolved['guests']))
                 for guest, packet in packets.items():
-                    self.assertEqual(packet['schema'], 'homelab-component-guest-deployment-v1')
+                    physical = guest in plan.site.get('hosts', {})
+                    self.assertEqual(packet['schema'], 'homelab-component-host-deployment-v1'
+                                     if physical else 'homelab-component-guest-deployment-v1')
                     self.assertEqual(packet['guest'], guest)
                     cfg = json.loads(packet['files']['site.json'])
                     self.assertTrue(cfg['deployment']['phases'])
@@ -435,7 +437,8 @@ class ProfileExampleIntegrations(unittest.TestCase):
                 plan, _ = self.examples[path]
                 app = plan.resolved['apps'][instance]
                 self.assertEqual(fragment, {'apps': {instance: {
-                    'profile': profile, 'guest': app['guest'], 'lifecycle': app['lifecycle']}}})
+                    'profile': profile, 'host' if app['guest'] in plan.site.get('hosts', {}) else 'guest': app['guest'],
+                    'lifecycle': app['lifecycle']}}})
                 for heading in ('First installation', 'Later deployments', 'Invalid cases'):
                     self.assertIn('## ' + heading, page)
 

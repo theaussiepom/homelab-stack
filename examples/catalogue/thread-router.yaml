@@ -1,0 +1,78 @@
+schema: homelab-components-v1
+kind: site
+contexts:
+  fleet:
+    backend: raspberry-pi
+    ssh_user: homelab
+    trust:
+      known_hosts_directory: /example/private/fleet/known_hosts
+      bootstrap_directory: /example/private/fleet/bootstrap
+    credentials: {ssh_private_key: fleet_key}
+    paths: {state_root: /example/private/deployment-state}
+    dns_servers: [{external: dns}]
+    timezone: Etc/UTC
+networks:
+  management: {context: fleet, parent: eth0, vlan: 25, cidr: 198.18.25.0/24, gateway: 198.18.25.1}
+  thread: {context: fleet, parent: eth0, vlan: 50, cidr: 198.18.50.0/24}
+hosts:
+  pi-thread:
+    context: fleet
+    template: pi-4-ssd
+    lifecycle: fresh
+    identity: {hostname: pi-thread}
+    ethernet_mac: '02:00:00:00:00:07'
+    interfaces:
+      management: {network: management, address: 198.18.25.7, default_route: true}
+      thread: {network: thread, address: 198.18.50.7, ipv6: auto}
+    control_interface: management
+    root_paths:
+      state: {path: /srv/homelab/thread-router}
+    network_policy:
+    - {policy: management, interfaces: {management: management}}
+    - {policy: thread, interfaces: {thread: thread}}
+guests: {}
+storage: {}
+apps:
+  router:
+    profile: thread-router
+    host: pi-thread
+    lifecycle: fresh
+    interfaces:
+      control_interface: {interface: management}
+      infrastructure_interface: {interface: thread}
+    storage:
+      data: {root_path: state, subpath: data}
+    devices: {radio: thread_radio}
+devices:
+  thread_radio:
+    type: serial
+    context: fleet
+    host: pi-thread
+    path: /dev/serial/by-id/usb-Example_Thread_RCP-if00
+external_endpoints:
+  dns: {protocol: udp, address: 198.18.25.53, port: 53}
+secret_sources:
+  fleet_key: {type: file, path: /example/private/fleet/deployment-key}
+policies:
+  network:
+    management:
+      rules:
+      - {direction: in, interface: management, proto: tcp, port: '22', source: 198.18.25.100/32, comment: Deployment runner}
+      - {direction: in, interface: management, proto: tcp, port: '8081', source: 198.18.25.21/32, comment: Home automation REST}
+      - {direction: out, interface: management, proto: udp, port: '53', destination: 198.18.25.53/32, comment: DNS}
+      - {direction: out, interface: management, proto: tcp, port: '53', destination: 198.18.25.53/32, comment: DNS fallback}
+      - {direction: out, interface: management, proto: tcp, port: '80,443', destination: 0.0.0.0/0, comment: Package and image repositories}
+      - {direction: out, interface: management, proto: udp, port: '123', destination: 198.18.25.1/32, comment: Site time server}
+    thread:
+      rules:
+      - {direction: in, interface: thread, proto: icmpv6, source: 'fe80::/10', comment: Link discovery}
+      - {direction: in, interface: thread, proto: icmpv6, source: '::/128', comment: Duplicate address detection}
+      - {direction: in, interface: thread, proto: icmpv6, source: '2001:db8:50::/64', comment: Thread infrastructure control}
+      - {direction: out, interface: thread, proto: icmpv6, destination: '::/0', comment: Thread infrastructure control}
+      - {direction: in, interface: thread, proto: udp, source: 'fe80::/10', comment: Thread link transport}
+      - {direction: in, interface: thread, proto: udp, source: '2001:db8:50::/64', comment: Thread infrastructure transport}
+      - {direction: out, interface: thread, proto: udp, destination: 'fe80::/10', comment: Thread link transport}
+      - {direction: out, interface: thread, proto: udp, destination: '2001:db8:50::/64', comment: Thread infrastructure transport}
+      - {direction: out, interface: thread, proto: udp, destination: 'ff00::/8', comment: Multicast discovery}
+      - {direction: in, interface: thread, proto: udp, port: '5353', source: 198.18.50.0/24, comment: IPv4 mDNS}
+      - {direction: out, interface: thread, proto: udp, port: '5353', destination: 224.0.0.251/32, comment: IPv4 mDNS}
