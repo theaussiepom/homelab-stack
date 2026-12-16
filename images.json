@@ -37,7 +37,7 @@
   "pihole": {
     "repository": "pihole/pihole",
     "tag": null,
-    "digest": "sha256:70a9c11171ded2eee735d88c127996da209284a329d50f5ae59c06b861d401b3"
+    "digest": "sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778"
   },
   "unbound": {
     "repository": "mvance/unbound",
