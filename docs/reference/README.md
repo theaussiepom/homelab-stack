@@ -19,6 +19,7 @@ A selection ID names a reusable application recipe, not a complete installed ser
 
 | Profile | Application | Adapter / variant |
 | --- | --- | --- |
+| [thread-router](apps/thread-router.md) | Existing Thread router on a freshly bootstrapped physical Pi | `otbr` |
 | [scrypted](apps/scrypted.md) | Scrypted with local state and NAS recordings | `scrypted` |
 | [homeassistant-custom](apps/homeassistant-custom.md) | Home Assistant | `homeassistant` |
 | [homeassistant-upstream-bound](apps/homeassistant-upstream-bound.md) | Official Home Assistant with retained data and an isolated web listener | `homeassistant` |

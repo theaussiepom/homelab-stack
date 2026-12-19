@@ -140,6 +140,9 @@ class GeneratedWorkflowTests(unittest.TestCase):
         slots = {slot for roles in SLOTS.values() for slot in roles.values()}
         expected = {**{name: {'required': 'true'} for name in COMMON},
                     **{name: {'required': 'false'} for name in (*slots, 'PBS_API_TOKEN', 'PROXMOX_NFS_SSH_KEY')}}
+        # The shared phase also serves physical hosts. PVE guests still require
+        # this credential at their native binder; physical hosts reject it.
+        expected['PROXMOX_APP_TOKEN'] = {'required': 'false'}
         for document in (phase, framework):
             self.assertEqual(document['on']['workflow_call']['secrets'], expected)
             self.assertEqual(document['permissions'], {'contents': 'read'})
@@ -152,7 +155,9 @@ class GeneratedWorkflowTests(unittest.TestCase):
         self.assertEqual(steps[1]['env']['VAULT_ASSET_TOKEN'], '${{ github.token }}')
         self.assertIn('env -u VAULT_ASSET_TOKEN', steps[1]['run'])
         self.assertNotIn('VAULT_ASSET_TOKEN', steps[3]['env'])
-        self.assertEqual(set(steps[2]['env']), {'GUEST', 'PHASE', 'PROXMOX_NFS_SSH_KEY', *COMMON})
+        self.assertEqual(set(steps[2]['env']), {'GUEST', 'PHASE', 'PROXMOX_NFS_SSH_KEY', 'PHYSICAL_BOOTSTRAP_JSON', *COMMON})
+        self.assertEqual(steps[2]['env']['PHYSICAL_BOOTSTRAP_JSON'], '${{ vars.PHYSICAL_BOOTSTRAP_JSON }}')
+        self.assertTrue(all('PHYSICAL_BOOTSTRAP_JSON' not in steps[i].get('env', {}) for i in (0, 1, 3)))
         self.assertEqual(set(steps[3]['env']), {'GUEST', 'PHASE', 'PBS_API_TOKEN', *[PREFIX + slot.upper() for slot in slots]})
         self.assertEqual(steps[3]['env']['PBS_API_TOKEN'], "${{ inputs.phase == 'pbs-agent' && inputs.PBS_API_TOKEN || '' }}")
         self.assertTrue(all('PBS_API_TOKEN' not in step.get('env', {}) for step in steps[:3]))

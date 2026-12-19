@@ -107,8 +107,8 @@ def typed_equal(left, right):
 def validate_definition_pointers(registration, definitions, root):
     """Check the small source/document map against real registered definitions."""
     from pathlib import Path
-    registered = {(group, name) for group in ('app_profiles', 'guest_templates', 'backup_profiles')
-                  for name in registration[group]}
+    registered = {(group, name) for group in ('app_profiles', 'guest_templates', 'host_templates', 'backup_profiles')
+                  for name in registration.get(group, {})}
     if not registered or not definitions:
         fail('DOC_EMPTY_SCOPE', 'registered definition pointers')
     if registered != set(definitions):

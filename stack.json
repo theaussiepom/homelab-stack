@@ -2,6 +2,9 @@
   "schema": "homelab-components-v1",
   "kind": "library",
   "app_profiles": {
+    "thread-router": {
+      "source": "apps/thread-router.yaml"
+    },
     "homeassistant": {
       "source": "apps/homeassistant.yaml"
     },
@@ -99,6 +102,11 @@
       "source": "apps/windfront.yaml"
     }
   },
+  "host_templates": {
+    "pi-4-ssd": {
+      "source": "templates/pi-4-ssd.yaml"
+    }
+  },
   "guest_templates": {
     "base": {
       "source": "templates/base.yaml"
@@ -108,6 +116,23 @@
     }
   },
   "software": {
+    "pi-host": {
+      "packages": [
+        "network-manager=1.52.1-1+rpt4",
+        "nftables=1.1.3-1",
+        "iproute2=6.15.0-1"
+      ]
+    },
+    "pi-docker": {
+      "packages": [
+        "docker.io=26.1.5+dfsg1-9+deb13u1+b1",
+        "docker-cli=26.1.5+dfsg1-9+deb13u1+b1",
+        "docker-compose=2.26.1-4"
+      ]
+    },
+    "thread-router-images": {
+      "images": {"otbr": "otbr"}
+    },
     "docker": {
       "packages": [
         "docker.io=26.1.5+dfsg1-9+deb13u1",
@@ -298,6 +323,16 @@
     }
   },
   "runtime_profiles": {
+    "thread-router": {
+      "containers": {
+        "otbr": {
+          "memory_mib": 512,
+          "pids_limit": 128,
+          "cpu_limit": 1,
+          "cap_add": ["NET_ADMIN"]
+        }
+      }
+    },
     "container-host": {
       "requirements": {
         "nesting": true,
