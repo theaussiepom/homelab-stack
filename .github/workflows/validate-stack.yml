@@ -59,7 +59,7 @@ jobs:
           GITLEAKS_BIN: ${{ runner.temp }}/homelab-source-tools/gitleaks
         run: python3 framework-source/tools/measure_coverage.py --suite stack --stack . --fail-under 100 --output "$RUNNER_TEMP/stack-coverage"
       - name: Set up Node for the actual Renovate manager tests
-        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '24.15.0'
       - name: Validate catalogue extraction and replacement with Renovate
