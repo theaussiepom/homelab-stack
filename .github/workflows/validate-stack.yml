@@ -61,7 +61,7 @@ jobs:
       - name: Set up Node for the actual Renovate manager tests
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.15.0'
+          node-version: '24.24.0'
       - name: Validate catalogue extraction and replacement with Renovate
         run: |
           npm ci --prefix tests/renovate --no-audit --no-fund
