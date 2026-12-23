@@ -131,8 +131,8 @@ class ProfileDefinitionTests(unittest.TestCase):
         self.assertEqual(self.library['software']['bitwarden-images'],
                          {'images': {'bitwarden': 'bitwarden'}})
         self.assertEqual(json.loads((ROOT / 'images.json').read_text())['bitwarden'], {
-            'repository': 'ghcr.io/bitwarden/lite', 'tag': '2026.11.0',
-            'digest': 'sha256:89c1844364fa6fe09e145e73b035c0e01d6194d317fb10853e30bc672a4648fb'})
+            'repository': 'ghcr.io/bitwarden/lite', 'tag': '2026.11.3',
+            'digest': 'sha256:6cbb03e10bf4ec85e92bc3fa39e94d9e90e8ea7cdd68e427340c67c50441e8a9'})
 
     def test_cloudbeaver_helpers_and_database_roles_do_not_require_identity_readiness(self):
         value = self.profile('cloudbeaver')
