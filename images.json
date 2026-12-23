@@ -76,8 +76,8 @@
   },
   "auth_gateway": {
     "repository": "quay.io/oauth2-proxy/oauth2-proxy",
-    "tag": "v7.15.5",
-    "digest": "sha256:0d989b27d90d5e527fb2b045d864c4001c3104bdd763b3211b7e9ba2110380ea"
+    "tag": "v7.15.6",
+    "digest": "sha256:01da265f8e371e6d3043b97829e171f3e4d53f9dc3817be15fb4fc29c92fe2a6"
   },
   "mqtt_explorer": {
     "repository": "ghcr.io/thomasnordquist/mqtt-explorer",
