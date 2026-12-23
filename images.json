@@ -26,8 +26,8 @@
   },
   "bitwarden": {
     "repository": "ghcr.io/bitwarden/lite",
-    "tag": "2026.11.0",
-    "digest": "sha256:89c1844364fa6fe09e145e73b035c0e01d6194d317fb10853e30bc672a4648fb"
+    "tag": "2026.11.3",
+    "digest": "sha256:6cbb03e10bf4ec85e92bc3fa39e94d9e90e8ea7cdd68e427340c67c50441e8a9"
   },
   "pegaprox": {
     "repository": "ghcr.io/pegaprox/pegaprox",
