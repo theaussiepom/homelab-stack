@@ -37,7 +37,7 @@
   "pihole": {
     "repository": "pihole/pihole",
     "tag": null,
-    "digest": "sha256:70a9c11171ded2eee735d88c127996da209284a329d50f5ae59c06b861d401b3"
+    "digest": "sha256:dfc42061ef48df869b8ac128ff7a5d4af021d113419ac1458995f100f870d026"
   },
   "unbound": {
     "repository": "mvance/unbound",
@@ -92,7 +92,7 @@
   "node_red_upstream": {
     "repository": "nodered/node-red",
     "tag": null,
-    "digest": "sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d"
+    "digest": "sha256:00fffe22270e5d7428240f1ba249dcb5ef7559e2744ffe0878d6d5eb94d032c8"
   },
   "renovate": {
     "repository": "ghcr.io/mend/renovate-ce",
