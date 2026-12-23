@@ -10,6 +10,9 @@ A software entry selects exact packages, public signed repository definitions, a
 
 | Selection | Packages | Image role → catalogue ID | Public repository |
 | --- | --- | --- | --- |
+| <a id="registration-software-pi-host"></a>`software.pi-host` | Raspberry Pi NetworkManager 1.52.1-1+rpt4, nftables 1.1.3-1, iproute2 6.15.0-1 | None | Physical ARM64 host configuration |
+| <a id="registration-software-pi-docker"></a>`software.pi-docker` | Docker engine/client 26.1.5+dfsg1-9+deb13u1+b1, Compose 2.26.1-4 | None | Debian 13 ARM64 package builds |
+| <a id="registration-software-thread-router-images"></a>`software.thread-router-images` | None | `otbr` → `otbr` | Immutable image digest |
 | <a id="registration-software-windfront-images"></a>`software.windfront-images` | None | `windfront` → `windfront` | None |
 | <a id="registration-software-scrypted-images"></a>`software.scrypted-images` | None | `scrypted` → `scrypted` | None |
 | <a id="registration-software-renovate-images"></a>`software.renovate-images` | None | `renovate` → `renovate` | None |
@@ -74,6 +77,7 @@ Each app selects named resource limits, process settings and security requiremen
 | <a id="registration-runtime-profiles-mqtt"></a>`runtime_profiles.mqtt` | `mqtt`: `memory_mib=256`, `pids_limit=128`, `cpu_limit=1` | None |
 | <a id="registration-runtime-profiles-mqtt-explorer"></a>`runtime_profiles.mqtt_explorer` | `mqtt_explorer`: `memory_mib=256`, `pids_limit=128`, `cpu_limit=1`, `read_only=True`, `cap_drop=['ALL']`, `user=1001:1001`, `no_new_privileges=True`<br>`explorer_gateway`: `memory_mib=128`, `pids_limit=128`, `cpu_limit=1`, `read_only=True`, `cap_drop=['ALL']`, `user=65532:65532`, `no_new_privileges=True` | None |
 | <a id="registration-runtime-profiles-music-assistant"></a>`runtime_profiles.music_assistant` | `music_assistant`: `memory_mib=1536`, `pids_limit=512`, `cpu_limit=2` | None |
+| <a id="registration-runtime-profiles-thread-router"></a>`runtime_profiles.thread-router` | `otbr`: `memory_mib=512`, `pids_limit=128`, `cpu_limit=1`, `cap_add=[NET_ADMIN]` | Physical host, declared radio and Thread interface |
 | <a id="registration-runtime-profiles-windfront"></a>`runtime_profiles.windfront` | `windfront`: `memory_mib=96`, `pids_limit=64`, `cpu_limit=0.5`, `no_new_privileges=true` | None |
 | <a id="registration-runtime-profiles-scrypted"></a>`runtime_profiles.scrypted` | `scrypted`: `memory_mib=4096`, `pids_limit=512`, `cpu_limit=4`, `user=0:0` | None |
 | <a id="registration-runtime-profiles-pegaprox"></a>`runtime_profiles.pegaprox` | `pegaprox`: `memory_mib=1536`, `pids_limit=256`, `cpu_limit=2`, `read_only=True`, `cap_drop=['ALL']`, `tmpfs=['/tmp:rw,nosuid,nodev,size=64m']`, `no_new_privileges=True` | `os_reserve_mib=512` |

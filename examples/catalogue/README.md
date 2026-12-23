@@ -4,6 +4,7 @@ These complete example configurations use invented inputs. You can check them of
 
 | Profile | Complete source | App instance |
 | --- | --- | --- |
+| [thread-router](../../docs/reference/apps/thread-router.md) | [thread-router.yaml](thread-router.yaml) | `router` |
 | [scrypted](../../docs/reference/apps/scrypted.md) | [scrypted.yaml](scrypted.yaml) | `scrypted` |
 | [homeassistant-custom](../../docs/reference/apps/homeassistant-custom.md) | [existing-automation.yaml](existing-automation.yaml) | `homeassistant` |
 | [homeassistant-upstream-bound](../../docs/reference/apps/homeassistant-upstream-bound.md) | [existing-homeassistant-upstream.yaml](existing-homeassistant-upstream.yaml) | `homeassistant` |

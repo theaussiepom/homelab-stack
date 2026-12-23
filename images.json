@@ -1,4 +1,9 @@
 {
+  "otbr": {
+    "repository": "openthread/border-router",
+    "tag": "latest",
+    "digest": "sha256:b7f1e9082589cc82f495ef7162aa15447666673b7624c52a7afd625b62ad9811"
+  },
   "authentik": {
     "repository": "ghcr.io/goauthentik/server",
     "tag": "2026.8.6",

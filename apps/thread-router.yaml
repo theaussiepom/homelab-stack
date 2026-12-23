@@ -1,0 +1,51 @@
+schema: homelab-components-v1
+kind: app-profile
+adapter: otbr
+display_name: Thread border router
+interfaces:
+  control_interface:
+    required: true
+    accepts: [guest-interface]
+  infrastructure_interface:
+    required: true
+    accepts: [guest-interface]
+listeners:
+  rest_listener:
+    service: otbr
+    namespace: host
+    interface: control_interface
+    bind: interface
+    protocol: tcp
+    port: 8081
+endpoints:
+  rest_endpoint:
+    listener: rest_listener
+    protocol: http
+    via: control_interface
+storage:
+  data:
+    target: /data
+    read_only: false
+    required: true
+    kind: directory
+devices:
+  radio:
+    type: serial
+    required: true
+properties:
+  baudrate: 460800
+  flow_control: true
+  log_level: 6
+software: [pi-docker, thread-router-images]
+runtime: [thread-router]
+health:
+  ready:
+    profile: adapter-ready
+monitoring:
+  profile: docker-agent
+backup:
+  include:
+    data:
+      category: state
+      capture: application-export
+  exclude: {}

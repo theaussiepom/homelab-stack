@@ -128,21 +128,23 @@ class DocumentationConformance(unittest.TestCase):
 
     def test_all_registered_definitions_have_bidirectional_typed_declaration_records(self):
         self.assertEqual({path.stem for path in (ROOT / 'docs/reference/templates').glob('*.md')},
-                         set(self.library['guest_templates']))
+                         set(self.library['guest_templates']) | set(self.library['host_templates']))
         registration = compiler.read(ROOT / 'stack.json')
         validate_definition_pointers(registration, DEFINITIONS, ROOT)
         total = 0
         for (group, name), (source, document) in DEFINITIONS.items():
             with self.subTest(declaration=f'{group}.{name}'):
                 value = self.library[group][name]
+                import component_physical
                 {'app_profiles': component_types.profile, 'guest_templates': component_types.template,
+                 'host_templates': component_physical.template,
                  'backup_profiles': component_backup.profile}[group](value)
                 total += reconcile(value, (ROOT / document).read_text(), source, document)
         self.assertGreater(total, 0)
 
     def test_registered_shared_declarations_have_no_missing_or_orphan_catalogue_rows(self):
         self.assertEqual(set(self.library) - {'schema', 'kind'},
-                         {'app_profiles', 'guest_templates', 'policies'} |
+                         {'app_profiles', 'guest_templates', 'host_templates', 'policies'} |
                          {group for group in REGISTRATIONS if not group.startswith('policies.')})
         self.assertEqual(set(self.library['policies']),
                          {group.removeprefix('policies.') for group in REGISTRATIONS
