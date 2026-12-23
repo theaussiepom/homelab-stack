@@ -71,8 +71,8 @@
   },
   "cloudbeaver": {
     "repository": "dbeaver/cloudbeaver",
-    "tag": "26.2.3",
-    "digest": "sha256:a537c60a7ca98d8d791c11c01172c1354e8dedfe222d04a54795ceeb32f12bbc"
+    "tag": "26.3.1",
+    "digest": "sha256:42cc401f6adecc75884b4678b07af1d190641c0b48c627f4d582f29f8e3f6859"
   },
   "auth_gateway": {
     "repository": "quay.io/oauth2-proxy/oauth2-proxy",
