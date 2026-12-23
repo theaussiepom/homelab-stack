@@ -7,5 +7,13 @@
   },
   "dependencies": {
     "renovate": "45.49.6"
+  },
+  "overrides": {
+    "@yarnpkg/core": {
+      "tar": "8.1.9"
+    },
+    "cacache": {
+      "glob": "14.0.9"
+    }
   }
 }
