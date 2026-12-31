@@ -106,7 +106,7 @@
   },
   "windfront": {
     "repository": "ghcr.io/nerivec/zigbee2mqtt-windfront",
-    "tag": "2.15.5",
-    "digest": "sha256:b7faccac4e0da28dd19f53ec842ad6ed2f7da56630aadd626be2ba642d288235"
+    "tag": "2.16.0",
+    "digest": "sha256:4ad24cf79f90d9b6cc06a724a19fc6aa52229476f40117186330d3fbd11ec12b"
   }
 }
